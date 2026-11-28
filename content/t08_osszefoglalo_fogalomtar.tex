@@ -1,0 +1,77 @@
+\section{Összefoglaló táblázatok, 20--30 perces szóbeli vázlat és fogalomtár}
+\addlearntime{25}
+
+\begin{sectionnote}
+Ez a záró modul a gyors ZH-ismétlést, az összefüggő 20--30 perces szóbeli előadás felépítését, valamint a tárgy legfontosabb rövidítéseit és szakkifejezéseit foglalja össze.
+\end{sectionnote}
+
+\subsection*{1. A három központi specifikáció összehasonlítása}
+{\small\renewcommand{\arraystretch}{1.28}%
+\noindent\begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Szempont} & \textbf{Üzleti igényspecifikáció (ÜIS)} & \textbf{Követelményspecifikáció (KS)} & \textbf{Funkcionális specifikáció (FS)} \\
+\midrule
+\textbf{Központi kérdés} & Miért változtatunk, és milyen eredményt várunk? & Mit teljesítsen ellenőrizhetően a rendszer? & Hogyan működjön részletesen a funkció? \\
+\textbf{Felelős} & Megrendelő (intézmény) & Megrendelő (intézmény) & Megoldásszállító \\
+\textbf{Fő tartalom} & Probléma, igény, cél, érintettek, AS-IS/TO-BE, BPMN, sikerkritérium, kockázat (12 fejezet). & Hatókör, funkcionális és nem funkcionális (NFR) elvárások, CRUD, MoSCoW, elfogadás (10 fejezet). & Szereplők, adatszótár, gombok, állapotok, hibák/párhuzamosság, lekérdezés, interfész, teszt (7 fejezet). \\
+\textbf{Vizsgálatkérés példa} & Csökkenjen a hiánypótlás aránya 20\%-ról $\le 5\%$-ra. & Hiányzó vizsgálattípussal a rendszer blokkolja a beküldést. & Beküldéskor mezőellenőrzés, hibaüzenet, adatmegőrzés, idempotens küldés. \\
+\bottomrule
+\end{tabularx}\par}
+
+\medskip
+\subsection*{2. Gyakran összetévesztett fogalompárok}
+{\small\renewcommand{\arraystretch}{1.25}%
+\noindent\begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Fogalompár} & \textbf{Lényegi különbség} \\
+\midrule
+\textbf{Tünet vs.\ ok vs.\ következmény} & \textit{Tünet}: észlelt jel (telefonálás); \textit{ok}: kiváltó tényező (eltérő sablonok); \textit{következmény}: hatás (késedelem). \\
+\textbf{Korlát vs.\ feltételezés vs.\ kockázat} & \textit{Korlát}: adott megkötés; \textit{feltételezés}: igazolandó alap; \textit{kockázat}: bizonytalan jövőbeli esemény. \\
+\textbf{Authentikáció vs.\ authorizáció} & \textit{Authentikáció}: kilét igazolása (jelszó/MFA, SSO); \textit{authorizáció}: műveleti jog (RBAC, CRUD). \\
+\textbf{Törzsadat vs.\ eseményadat} & \textit{Törzsadat}: referenciaadat (katalógus, osztály); \textit{eseményadat}: konkrét történés (kérés, lelet). \\
+\textbf{Mentés vs.\ archiválás} & \textit{Mentés}: gyors helyreállításra szolgáló másolat; \textit{archiválás}: hosszú távú megőrzés. \\
+\textbf{Verifikáció vs.\ validáció} & \textit{Verifikáció}: teljesíti-e a specifikációt; \textit{validáció}: kielégíti-e a valós klinikai igényt. \\
+\textbf{Súlyosság vs.\ prioritás} & \textit{Súlyosság}: a hiba hatása; \textit{prioritás}: a javítás sürgőssége (kerülőmegoldástól is függ). \\
+\textbf{Incidens vs.\ probléma vs.\ változtatás} & \textit{Incidens}: üzemzavar gyors elhárítása; \textit{probléma}: gyökérok keresése; \textit{változtatás}: új igény. \\
+\bottomrule
+\end{tabularx}\par}
+
+\medskip
+\subsection*{3. 20--30 perces szóbeli előadás vázlata (vezérfonal: elektronikus vizsgálatkérés)}
+\begin{enumerate}[itemsep=2pt, topsep=3pt]
+    \item \textbf{Bevezetés és KIR-architektúra (3--4 perc):} Mi a KIR, miért komplex integrált rendszer (HIS, CIS, EHR, RIS, LIS, PACS, ERP, HR/IDM, ESB), és milyen beavatkozási szintek vannak a munkafolyamat-módosítástól a teljes KIR-cseréig?
+    \item \textbf{Üzleti problémafeltárás és ÜIS (4--5 perc):} Hogyan jutunk el a tünettől az igazolt okig és az üzleti igényig (4 szint: probléma--igény--követelmény--megoldás)? Érintetti elemzés, felmérési módszerek (trianguláció), AS-IS vs.\ TO-BE (BPMN 2.0), hatókör, TCO, SWOT és az 5 elemű mérhető sikerkritérium.
+    \item \textbf{KIR követelménycsoportok és KS (5--6 perc):} Funkcionális vs.\ nem funkcionális elvárások; alapkövetelmények (naplózás, verziózás, törzs-/eseményadat, kódszótárak), biztonság (CIA, MFA/SSO, RBAC/CRUD, \textit{break-the-glass}), architektúra/infrastruktúra (SLA, mentés vs.\ archiválás), betegadminisztráció (MPI, ADT, előjegyzés, EHR, vizsgálatkérés). A KS 10 fejezete, MoSCoW és a kétirányú nyomon követhetőség.
+    \item \textbf{Funkcionális specifikáció -- FS (5--6 perc):} Kettős szerep (fejlesztési alap + átadott dokumentáció), adatszótár, döntési tábla, állapotmodell (Piszkozat $\rightarrow$ Átadásra vár $\rightarrow$ Nyugtázott / Elutasítva), kivételek és párhuzamosság (dupla kattintás, szakadás), félig nyitott lekérdezési határok, idempotens interfész és paraméterezés.
+    \item \textbf{Megvalósítás, módszertanok és tesztelés (4--5 perc):} Vízesés, iteratív, inkrementális, agilis/Scrum, Kanban, hibrid; pontosítás vs.\ változtatás vs.\ hiba; statikus/dinamikus teszt, V\&V, 4 tesztszint (komponens $\rightarrow$ integrációs $\rightarrow$ rendszer $\rightarrow$ UAT), hibajegy, regresszió.
+    \item \textbf{Bevezetés, élesindulás és eredménykövetés (4--5 perc):} Intézményi adat- és osztályos felmérés, paraméterezés vs.\ egyedi fejlesztés (előjegyzés példa), migráció vs.\ konverzió, technikai átadás vs.\ szakmai befogadás, TTT-oktatás, pilot/fokozatos/D-day átállás, Go/No-Go, üzemzavari adategyeztetés, stabilizáció, incidens/probléma/változtatás és visszacsatolás az eredeti üzleti célhoz.
+\end{enumerate}
+
+\medskip
+\subsection*{4. Rövidítések és fogalomtár}
+{\small\renewcommand{\arraystretch}{1.22}%
+\noindent\begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Rövidítés / Fogalom} & \textbf{Teljes megnevezés és jelentés} \\
+\midrule
+\textbf{ADT} & \textit{Admission, Discharge, Transfer} -- Felvétel, elbocsátás, áthelyezés (betegmozgás-kezelés). \\
+\textbf{AS-IS / TO-BE} & Jelenlegi működés / Kívánt célműködés. \\
+\textbf{BA / RE} & \textit{Business Analyst} (üzleti elemző) / \textit{Requirements Engineer} (követelménymérnök). \\
+\textbf{BPMN 2.0} & \textit{Business Process Model and Notation} -- Szabványos ügyviteli folyamatábra-jelölés. \\
+\textbf{CIA} & \textit{Confidentiality, Integrity, Availability} -- Bizalmasság, sértetlenség, rendelkezésre állás. \\
+\textbf{CIS / HIS / KIR} & Klinikai Információs Rendszer / \textit{Hospital Information System} / Kórházi Információs Rendszer. \\
+\textbf{CRUD} & \textit{Create, Read, Update, Delete} -- Létrehozás, olvasás, módosítás, törlés. \\
+\textbf{DICOM / HL7} & Orvosi képalkotási szabvány / Egészségügyi adatcsere-szabvány. \\
+\textbf{EHR} & \textit{Electronic Health Record} -- Elektronikus egészségügyi dokumentáció. \\
+\textbf{ERP / HR / IDM} & Gazdasági rendszer / Humánerőforrás / Identitáskezelés. \\
+\textbf{ESB / Middleware} & \textit{Enterprise Service Bus} -- Rendszerek közötti integrációs réteg. \\
+\textbf{FS / KS / ÜIS} & Funkcionális specifikáció / Követelményspecifikáció / Üzleti igényspecifikáció. \\
+\textbf{Idempotencia} & Többszöri azonos kérésküldés esetén is csak egy üzleti művelet jön létre. \\
+\textbf{LIS / RIS / PACS} & Laboratóriumi / Radiológiai információs rendszer / Képarchiváló és kommunikációs rendszer. \\
+\textbf{MoSCoW} & \textit{Must, Should, Could, Won't have this time} -- Kiadásalapú priorizálási módszer. \\
+\textbf{RBAC / SSO / MFA} & Szerepköralapú hozzáférés / Egyszeri bejelentkezés / Többtényezős hitelesítés. \\
+\textbf{SLA / TCO} & \textit{Service Level Agreement} (szolgáltatási szint) / \textit{Total Cost of Ownership} (teljes életciklusköltség). \\
+\textbf{TTT / UAT} & \textit{Train the Trainer} (kulcsfelhasználói képzés) / \textit{User Acceptance Testing} (felhasználói elfogadási teszt). \\
+\textbf{V\&V} & \textit{Verification and Validation} -- Verifikáció és validáció. \\
+\bottomrule
+\end{tabularx}\par}
