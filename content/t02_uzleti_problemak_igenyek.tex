@@ -1,0 +1,101 @@
+\section{Üzleti problémák, igények feltárása és üzleti megalapozás}
+
+\begin{sectionnote}
+A 2. előadás anyaga az igényfeltárás folyamatát tárgyalja: a probléma pontos azonosításától az érintetti elemzésen és az AS-IS/TO-BE modellezésen át a megvalósíthatósági, pénzügyi és kockázati megalapozásig.
+\end{sectionnote}
+
+% Forrás: SZIR_II_2026_2_ea.pdf / 3., 6–9. dia
+\begin{exercise}[10]
+Mi az üzleti probléma fogalma, mit kell tartalmaznia egy jól megfogalmazott problémaleírásnak, és hogyan különül el a tünet, az ok és a következmény?
+\begin{solution}
+Az \textbf{üzleti probléma} a jelenlegi és az elvárt működés közötti, az intézmény céljait hátrányosan érintő eltérés (idő, erőforrás, adatminőség vagy betegbiztonság terén).
+
+\textbf{A pontos problémaleírás öt eleme:} mi a jelenség, hol jelentkezik, kik az érintettek, milyen gyakori (lehetőleg adattal alátámasztva, pl.\ 200 kérésből 40 hiányos), és mi a következménye (ha nem változtatunk).
+
+\textbf{Négy elemzési szint} (vizsgálatkérési példán):
+\begin{itemize}[itemsep=1pt, topsep=2pt]
+    \item \textbf{Tünet:} az észlelhető jel (pl.\ rendszeres telefonos visszakérdezés).
+    \item \textbf{Feltételezett ok:} ellenőrizendő magyarázat (pl.\ az osztályok eltérően értelmezik a kötelező mezőket).
+    \item \textbf{Igazolt ok:} több forrással alátámasztott kiváltó ok (pl.\ eltérő sablonok és megfigyelt kitöltési gyakorlat).
+    \item \textbf{Következmény:} a működési hatás (pl.\ megszakított munkavégzés, többlet-adminisztráció, késedelem).
+\end{itemize}
+\end{solution}
+\end{exercise}
+
+% Forrás: SZIR_II_2026_2_ea.pdf / 12–15. dia
+\begin{exercise}[10]
+Mi az üzleti igény, honnan származhat, és hogyan különbözik a probléma -- igény -- követelmény -- megoldás négy szintje?
+\begin{solution}
+Az \textbf{üzleti igény} az intézmény által kívánt működési változás és elvárt eredmény megfogalmazása. Nem szabad túl korán konkrét technológiát vagy megoldást előírnia (a ,,kell egy új modul'' már megoldási javaslat, a mögöttes igényt még fel kell tárni).
+
+\textbf{Jellemző igényforrások:} vezetői/szakmai kezdeményezések, felhasználói és beteg-visszajelzések, hibajegyek/auditok/működési adatok, új folyamatok, illetve szakmai, finanszírozási, szabályozási vagy adatvédelmi változások.
+
+\textbf{A négy szint elkülönítése} (vizsgálatkérési példa):
+\begin{itemize}[itemsep=1pt, topsep=2pt]
+    \item \textbf{Probléma (mi nem megfelelő?):} a hiányos kérések miatt rendszeres az utólagos egyeztetés.
+    \item \textbf{Igény (milyen javulást várunk?):} kevesebb hiánypótlás és kisebb adminisztratív teher szükséges.
+    \item \textbf{Követelmény (mit teljesítsen a rendszer?):} hiányzó vizsgálattípussal a rendszer ne továbbítsa a kérést.
+    \item \textbf{Megoldás (hogyan valósítható meg?):} a beküldési felületen kötelező mező és beküldés előtti ellenőrzés készül.
+\end{itemize}
+A természetes nyelvű igényeket pontosítani kell (mely lépés lassú, kinek, milyen körülmények között), és az ellentmondó elvárásokat egyeztetni kell; a pontosítás még nem azonos a szállítói elfogadással.
+\end{solution}
+\end{exercise}
+
+% Forrás: SZIR_II_2026_2_ea.pdf / 16–18. dia; SZIR_II_2026_3_ea.pdf / 13–14. dia
+\begin{exercise}[8]
+Kik az érintettek és a kulcsfelhasználók, és milyen három szempont alapján tervezzük meg a bevonásukat?
+\begin{solution}
+\textbf{Érintett} minden olyan személy vagy szervezeti egység, amely részt vesz a folyamatban, befolyásolja a döntést vagy viseli a változás hatását (a közvetlen felhasználókon túl az informatika, vezetés, diagnosztika, finanszírozás, adatvédelem, szállító és betegképviselet is).
+
+\textbf{Kulcsfelhasználó:} a napi szakmai működést képviselő szakember, aki segíti a felmérést, feltárja a kivételeket, véleményezi a megoldást, majd támogatja a tesztelést és az oktatást.
+
+\textbf{Az érintetti elemzés három szempontja:}
+\begin{itemize}[itemsep=1pt, topsep=2pt]
+    \item \textbf{Érdekeltség:} mennyire fontos számára az eredmény?
+    \item \textbf{Érintettség:} mennyire változik a napi munkája?
+    \item \textbf{Befolyás:} mekkora hatása van a döntésre és az erőforrásokra?
+\end{itemize}
+Magas érdekeltség + magas befolyás (pl.\ intézményvezetés, informatika) esetén szoros döntési egyeztetés kell; magas érintettség + kisebb befolyás esetén (pl.\ orvos, ápoló, diagnosztikai munkatárs) aktív bevonás szükséges a felmérésbe és véleményezésbe.
+\end{solution}
+\end{exercise}
+
+% Forrás: SZIR_II_2026_2_ea.pdf / 19–20. dia
+\begin{exercise}[8]
+Milyen fő adat- és folyamatfelmérési módszerek vannak, mik a korlátaik, és mire kell figyelni a folyamatfelmérés során?
+\begin{solution}
+\textbf{Négy alapvető felmérési módszer:}
+\begin{itemize}[itemsep=1pt, topsep=2pt]
+    \item \textbf{Interjú:} okok és kivételek feltárására jó, de az emlékezet és az egyéni nézőpont torzíthatja.
+    \item \textbf{Helyszíni megfigyelés:} a tényleges lépéseket és kerülőutakat mutatja meg (nem csak azt, ahogy ,,kellene'' működni), de a megfigyelt időszakot körül kell határolni.
+    \item \textbf{Dokumentum- és adatelemzés:} űrlapok, szabályzatok, jelentések, hibajegyek vizsgálata; az adatminőséget és érvényességet ellenőrizni kell.
+    \item \textbf{Műhelymunka és kérdőív:} több szereplő egyeztetésére vagy széles körű felmérésre alkalmas, de a csoporthatás és a kérdésforma torzíthat.
+\end{itemize}
+\textbf{Alapszabály:} több módszer összevetése (trianguláció) ad megbízható képet. A szabályzat szerinti és a tényleges működés eltérése önálló felmérési eredmény; vizsgálni kell a kivételeket is (visszavonás, hiánypótlás, rendszerkiesés).
+\end{solution}
+\end{exercise}
+
+% Forrás: SZIR_II_2026_2_ea.pdf / 21–27. dia
+\begin{exercise}[8]
+Mi a különbség az AS-IS és a TO-BE modellezés között, és mi a hatókör (scope) szerepe?
+\begin{solution}
+\begin{itemize}[itemsep=1pt, topsep=2pt]
+    \item \textbf{AS-IS (jelenlegi működés):} a tényleges szereplőket, lépéseket, kézi műveleteket, várakozásokat, kerülőutakat és hibákat rögzíti (pl.\ papíralapú kérés, telefonos egyeztetés, külön keresendő lelet).
+    \item \textbf{TO-BE (kívánt működés):} a problémákból levezetett célfolyamat, amely megmutatja a módosuló lépéseket, a folyamatba épített ellenőrzéseket (pl.\ beküldés előtti validáció) és az automatikus adatkapcsolatot (kérés és lelet összekapcsolása). A két modellt \textbf{azonos határokkal és részletezettséggel} kell összevetni.
+\end{itemize}
+\textbf{Hatókör és rendszerhatárok:} egyértelműen megnevezi a bevont szervezeti egységeket (pl.\ 2 pilot osztály + 1 diagnosztikai egység), az érintett eseteket, a folyamatot, a rendszerkapcsolatokat, valamint a \textbf{kizárt elemeket} (pl.\ készülékvezérlés, automatikus diagnózis, teljes KIR-csere). A külső rendszerkapcsolat akkor is \textbf{függőség}, ha más projekt valósítja meg.
+\end{solution}
+\end{exercise}
+
+% Forrás: SZIR_II_2026_2_ea.pdf / 28–33. dia
+\begin{exercise}[10]
+Hogyan alapozzuk meg üzletileg a változtatást (üzleti érték, megvalósíthatósági vizsgálat, TCO, kockázatkezelés és SWOT)?
+\begin{solution}
+\begin{itemize}[itemsep=1pt, topsep=2pt]
+    \item \textbf{Üzleti érték vs.\ eredménytermék:} egy új képernyő elkészülése eredménytermék; az üzleti érték az intézményi javulás (pl.\ kevesebb hiányos kérés). A felszabaduló munkaidő kapacitást teremt, de nem jelent automatikusan pénzügyi megtakarítást.
+    \item \textbf{Megvalósíthatósági vizsgálat:} több alternatíva (változatlan működés, folyamatmódosítás, paraméterezés, fejlesztés, integráció, csere) összevetése szakmai, technológiai, pénzügyi, emberi erőforrás, ütemezési és üzemeltetési szempontból.
+    \item \textbf{Teljes életciklusköltség (TCO):} az egyszeri költségek (felmérés, beszerzés, fejlesztés, integráció, migráció, tesztelés, oktatás) és a folyamatos költségek (licencek, támogatás, üzemeltetés, karbantartás) összessége azonos időtávra vetítve.
+    \item \textbf{Kockázat vs.\ probléma:} a fennálló hiányosság \textit{probléma}; a bizonytalan jövőbeli esemény \textit{kockázat}, amelyhez hatást és kezelési tervet (megelőzés, csökkentés) rendelünk (pl.\ elutasítás $\rightarrow$ kulcsfelhasználók és oktatás; hibás migráció $\rightarrow$ adattisztítás és próbamigráció).
+    \item \textbf{SWOT-elemzés:} az alternatíva környezetét rendszerezi: belső \textbf{E}rősségek és \textbf{Gy}engeségek, valamint külső \textbf{L}ehetőségek és \textbf{V}eszélyek.
+\end{itemize}
+\end{solution}
+\end{exercise}

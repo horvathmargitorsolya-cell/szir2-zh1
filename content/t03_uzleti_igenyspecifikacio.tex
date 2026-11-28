@@ -1,0 +1,97 @@
+\section{Az üzleti igényspecifikáció (ÜIS)}
+
+\begin{sectionnote}
+A 3. előadás az üzleti igényspecifikáció (ÜIS) 12 fejezetes felépítését, az ügyviteli folyamatok szöveges és BPMN 2.0 ábrázolását, a kidolgozott sikerkritériumokat, a tipikus hibákat és a 25 pontos értékelési rendszert mutatja be.
+\end{sectionnote}
+
+% Forrás: SZIR_II_2026_3_ea.pdf / 6–8. dia; SZIR_II_2026_1_ea.pdf / 16. dia
+\begin{exercise}[10]
+Mi az üzleti igényspecifikáció (ÜIS) célja, és melyik 12 fő fejezetből épül fel?
+\begin{solution}
+Az \textbf{üzleti igényspecifikáció (ÜIS)} az intézményi probléma, a kívánt működési változás és az elvárt eredmény egyeztetett, megrendelői felelősségű dokumentuma. Központi kérdése: \textit{miért szükséges a változás, és milyen intézményi eredményt várunk?} (Kiegészíti a dokumentumtörténet, a hivatkozások, a fogalomtár és a rövidítésjegyzék.)
+
+\textbf{A 12 javasolt fejezet:}
+\begin{multicols}{2}
+\begin{enumerate}[itemsep=1pt, topsep=2pt]
+    \item Az üzleti probléma leírása
+    \item Az üzleti igény leírása (+ igénynyilvántartás)
+    \item A fejlesztés célja
+    \item Érintettek és szerepkörök
+    \item Jelenlegi működés -- AS-IS
+    \item Problémák és következmények
+    \item Célállapot -- TO-BE
+    \item Ügyviteli folyamatok leírása
+    \item Ügyviteli folyamatábrák (BPMN 2.0)
+    \item Várható előnyök
+    \item Sikerkritériumok
+    \item Kockázatok és feltételezések
+\end{enumerate}
+\end{multicols}
+\end{solution}
+\end{exercise}
+
+% Forrás: SZIR_II_2026_3_ea.pdf / 11., 18–21. dia
+\begin{exercise}[12]
+Milyen elemeket tartalmaz az ügyviteli folyamatok szöveges leírása és a BPMN 2.0 folyamatábra? Szemléltesse az AS-IS és TO-BE közötti különbséget a vizsgálatkérés példáján!
+\begin{solution}
+A szöveges folyamatleírás öt kötelező eleme: (1) cél és folyamatkorlátok (kezdő-/végpont), (2) szereplők és bemenetek, (3) tevékenységek és átadások (átvétel igazolása), (4) döntések és kivételek (hiány, hiba, kiesés), (5) kimenet és kapcsolódás. A szövegnek és az ábrának \textbf{ugyanazokat a szereplőket és lépéseket} kell mutatnia.
+
+\textbf{Fő BPMN 2.0 jelölések:} \textit{Kör} (kezdő-/végesemény, utóbbi vastag vonallal), \textit{lekerekített téglalap} (feladat), \textit{rombusz} (kapu/elágazás), \textit{résztvevő és sáv} (szereplők elkülönítése), \textit{folytonos nyíl} (sorrendi folyamat), \textit{szaggatott nyíl} (résztvevők közötti üzenetkapcsolat).
+
+\begin{center}
+\begin{tikzpicture}[
+    node distance=4mm and 5mm,
+    stepbox/.style={draw=black!45, fill=black!3, rounded corners=2pt, inner sep=3.5pt, font=\scriptsize, align=center, text width=2.45cm},
+    tobebox/.style={draw=solcolor!70, fill=solcolor!6, rounded corners=2pt, inner sep=3.5pt, font=\scriptsize, align=center, text width=2.45cm},
+    arr/.style={->, >=Stealth, thin}
+]
+    \node[font=\footnotesize\bfseries] (las) at (0,0) {AS-IS:};
+    \node[stepbox, right=2mm of las] (a1) {Papír kérés kitöltése (Orvos)};
+    \node[stepbox, right=of a1] (a2) {Kézi átvétel, telefonos egyeztetés};
+    \node[stepbox, right=of a2] (a3) {Vizsgálat, lelet külön rendszerben};
+    \node[stepbox, right=of a3] (a4) {Lelet kézi keresése és átemelése};
+    \draw[arr] (a1) -- (a2); \draw[arr] (a2) -- (a3); \draw[arr] (a3) -- (a4);
+
+    \node[font=\footnotesize\bfseries, color=solcolor] (lto) at (0,-1.45) {TO-BE:};
+    \node[tobebox, right=2mm of lto] (t1) {Elektronikus kérés + jóváhagyás};
+    \node[tobebox, right=of t1] (t2) {KIR előellenőrzés és továbbítás};
+    \node[tobebox, right=of t2] (t3) {Vizsgálat, státusz követhető};
+    \node[tobebox, right=of t3] (t4) {Lelet automatikus kapcsolása};
+    \draw[arr, solcolor] (t1) -- (t2); \draw[arr, solcolor] (t2) -- (t3); \draw[arr, solcolor] (t3) -- (t4);
+\end{tikzpicture}
+\end{center}
+\end{solution}
+\end{exercise}
+
+% Forrás: SZIR_II_2026_3_ea.pdf / 24–25. dia
+\begin{exercise}[8]
+Miből áll egy teljes, ellenőrizhető sikerkritérium? Mutassa be az oktatási példával!
+\begin{solution}
+A \textbf{mérőszám} önmagában még nem sikerkritérium. Egy teljes sikerkritérium öt elemet rögzít:
+\begin{enumerate}[itemsep=1pt, topsep=2pt]
+    \item \textbf{Mérőszám:} pl.\ hiánypótlást igénylő kérések aránya ($= \text{hiányos kérések} / \text{összes kérés} \times 100\%$).
+    \item \textbf{Kiinduló érték:} pl.\ $40 / 200 = 20\%$ (egy kérés egyszer számít).
+    \item \textbf{Célérték és időpont:} pl.\ az éles indulás utáni 4.\ héten legfeljebb $5\%$ (200-ból legfeljebb 10; ez 15 százalékpontos, azaz 75\%-os csökkenés).
+    \item \textbf{Mérési feltételek:} ugyanaz a két pilot osztály, azonos kéréskör és hiánydefiníció.
+    \item \textbf{Adatforrás és felelős:} egyeztetett kérésnyilvántartás és kijelölt szakmai mérésfelelős.
+\end{enumerate}
+\end{solution}
+\end{exercise}
+
+% Forrás: SZIR_II_2026_3_ea.pdf / 26., 28–29. dia
+\begin{exercise}[10]
+Hogyan különül el a korlát, a feltételezés, a függőség és a kockázat az ÜIS-ben, melyek a leggyakoribb hibák, és milyen 5 szempont alapján értékelik a dokumentumot?
+\begin{solution}
+\textbf{Négy fogalom elkülönítése:}
+\begin{itemize}[itemsep=1pt, topsep=2pt]
+    \item \textbf{Korlát:} rögzített megkötés (pl.\ a pilotban a meglévő KIR-t használjuk).
+    \item \textbf{Feltételezés:} még nem igazolt tervezési alap (pl.\ a partner képes státuszüzenetet küldeni).
+    \item \textbf{Függőség:} más szereplő/projekt eredményétől való függés (pl.\ partner interfészének elkészülte).
+    \item \textbf{Kockázat:} bizonytalan jövőbeli esemény (pl.\ a partner fejlesztése késik $\rightarrow$ pilot csúszik).
+\end{itemize}
+
+\textbf{Gyakori hibák és javításuk:} általánosítás (,,legyen modern'' $\rightarrow$ megfigyelhető javulás); képernyőtervvel helyettesített igény; célérték nélküli mérőszám; szöveg és ábra eltérése; feltételezés tényként kezelése.
+
+\textbf{Öt értékelési szempont} (egyenként 0--5 pont, összesen 25 pont): (1) probléma és igény összhangja, (2) funkció/funkciócsomag célja és mérhető sikerkritériumai, (3) szerepkörök és feladatok elkülönítése, (4) AS-IS és TO-BE folyamatok kidolgozottsága és összhangja, (5) hatókör, 12 fejezet lefedése és az üzleti szint megtartása.
+\end{solution}
+\end{exercise}

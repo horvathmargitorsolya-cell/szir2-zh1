@@ -1,0 +1,107 @@
+\section{A KIR fogalma, felépítése és a fejlesztési életciklus}
+
+\begin{sectionnote}
+Ez a fejezet a Kórházi Információs Rendszer (KIR) alapfogalmait, funkcionális moduljait, a változtatási formákat, a szereplőket, valamint a fejlesztési folyamatot összefogó háromszintű specifikációs láncot tekinti át.
+\end{sectionnote}
+
+% Forrás: SZIR_II_2026_1_ea.pdf / 4. dia
+\begin{exercise}[8]
+Mi a Kórházi Információs Rendszer (KIR) fogalma, és melyik öt fő feladatot látja el az intézményben?
+\begin{solution}
+A \textbf{Kórházi Információs Rendszer (KIR)} egy átfogó, integrált információs rendszer, amely a kórházi működés teljes folyamatrendszerét támogatja a minél jobb beteggondozás és az elektronikus adminisztráció érdekében. Működését a részrendszerek és a közöttük zajló adatkapcsolatok együtt határozzák meg.
+
+\textbf{Öt fő feladata:}
+\begin{itemize}[itemsep=1pt, topsep=2pt]
+    \item a \textbf{betegellátási munkafolyamatok} támogatása;
+    \item a betegadatok \textbf{jogosultság szerinti hozzáférhetőségének} biztosítása;
+    \item az \textbf{elektronikus dokumentáció} kezelése;
+    \item a \textbf{finanszírozási és vezetői adatszolgáltatás} támogatása;
+    \item az intézményi részrendszerek közötti \textbf{adatcsere} biztosítása.
+\end{itemize}
+\end{solution}
+\end{exercise}
+
+% Forrás: SZIR_II_2026_1_ea.pdf / 5. dia
+\begin{exercise}[10]
+Ismertesse a KIR funkcionális felépítését: mely fő részrendszerek alkotják, és mi az egyes modulok szerepe?
+\begin{solution}
+A KIR a betegellátást, a diagnosztikát, a gazdálkodást és az intézményirányítást összekapcsoló integrált környezet:
+
+{\small\renewcommand{\arraystretch}{1.25}%
+\noindent\begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Részrendszer} & \textbf{Szerep és fő feladat} \\
+\midrule
+\textbf{HIS} & \textit{Kórházi információs rendszer}: az intézményi működést átfogó központi rendszer. \\
+\textbf{CIS} & \textit{Klinikai információs rendszer}: betegellátási folyamatok és szakmai dokumentáció. \\
+\textbf{EHR} & \textit{Elektronikus egészségügyi dokumentáció}: a klinikai és diagnosztikai területeket összekötő dokumentációs réteg. \\
+\textbf{RIS} & \textit{Radiológiai információs rendszer}: képalkotó diagnosztikai munkafolyamatok. \\
+\textbf{LIS} & \textit{Laboratóriumi információs rendszer}: laboratóriumi szakterületek támogatása. \\
+\textbf{PACS} & \textit{Képarchiváló és kommunikációs rendszer}: orvosi képek tárolása és elérhetővé tétele. \\
+\textbf{ERP} & \textit{Gazdasági rendszer}: pénzügy, számvitel, kontrolling, készletgazdálkodás. \\
+\textbf{HR / IDM} & \textit{Humánerőforrás- és identitáskezelés}: munkaügy, munkatársak és jogosultságok kezelése. \\
+\textbf{Middleware / ESB} & \textit{Integrációs réteg}: a különböző részrendszerek közötti üzenet- és adatcsere támogatása. \\
+\bottomrule
+\end{tabularx}\par}
+\end{solution}
+\end{exercise}
+
+% Forrás: SZIR_II_2026_1_ea.pdf / 7. dia
+\begin{exercise}[8]
+Milyen indokok válthatnak ki KIR-változtatást, és milyen beavatkozási formák közül választhat az intézmény?
+\begin{solution}
+\textbf{Tipikus kiváltó okok:} hiányzó funkciók vagy nem támogatott szakmai folyamatok, adminisztrációs terhek (párhuzamos adatbevitel, kézi munka), adatkezelési problémák (hibás/nehezen elérhető adatok), új intézményi vagy szabályozási igények, szervezeti változások, illetve technológiai elavulás és biztonsági gondok.
+
+\textbf{Lehetséges beavatkozási formák} (a probléma, a meglévő lehetőségek, a ráfordítás és a kockázat mérlegelése alapján, növekvő mélységben):
+\begin{enumerate}[itemsep=1pt, topsep=2pt]
+    \item \textbf{Munkafolyamat-módosítás} (szervezési változtatás, pl.\ jóváhagyási rend tisztázása).
+    \item \textbf{Paraméterezés} (meglévő rendszerben jogosultság, sablon, törzsadat beállítása).
+    \item \textbf{Funkciófejlesztés} (pl.\ új dokumentációs funkció kialakítása).
+    \item \textbf{Integráció} (pl.\ kérés és eredmény elektronikus átadása rendszerek között).
+    \item \textbf{Modul- vagy részrendszercsere} (pl.\ diagnosztikai rendszer kiváltása).
+    \item \textbf{Teljes KIR-csere} (az intézményi alaprendszer leváltása).
+\end{enumerate}
+\end{solution}
+\end{exercise}
+
+% Forrás: SZIR_II_2026_1_ea.pdf / 8–10. dia
+\begin{exercise}[8]
+Kik a KIR-fejlesztés és -bevezetés fő szereplői, és mi az egyes szereplők elsődleges felelőssége?
+\begin{solution}
+A megrendelői és szállítói oldal az átadási pont után is szorosan együttműködik (visszacsatolás a szakaszok között):
+\begin{itemize}[itemsep=1pt, topsep=2pt]
+    \item \textbf{Intézményvezetés, megrendelő:} meghatározza a célokat, biztosítja az erőforrásokat, dönt a prioritásokról és a végső elfogadásról.
+    \item \textbf{Szakmai folyamatgazda:} képviseli a szakmai működést és az elvárt eredményt, egyezteti a szakmai követelményeket.
+    \item \textbf{Kulcsfelhasználók:} bemutatják a napi munkafolyamatokat és kivételeket, véleményezik a megoldást, majd támogatják a tesztelést és az oktatást.
+    \item \textbf{Intézményi informatika:} vizsgálja a meglévő rendszerkörnyezetet, az integrációt, az információbiztonságot és az üzemeltethetőséget.
+    \item \textbf{Elemző és tervező (BA):} rendszerezi az igényeket, dokumentálja a követelményeket, és kidolgozza a működési/műszaki terveket.
+    \item \textbf{Szállító, fejlesztő és bevezető:} kialakítja és teszteli a megoldást, támogatja a bevezetést és a szerződés szerinti üzemeltetést.
+\end{itemize}
+\end{solution}
+\end{exercise}
+
+% Forrás: SZIR_II_2026_1_ea.pdf / 11–13. dia; SZIR_II_2026_3_ea.pdf / 4–5. dia; SZIR_II_2026_5_ea.pdf / 4–5. dia; SZIR_II_2026_6_ea.pdf / 3. dia
+\begin{exercise}[12]
+Miért van szükség dokumentációra egy KIR-projektben, és hogyan épül fel a dokumentumok egymásra épülő hierarchiája? Mutassa be az elektronikus vizsgálatkérés példáján!
+\begin{solution}
+\textbf{A dokumentáció hat fő szerepe:} (1) közös értelmezés, (2) egyeztetett hatókör (mi van benne és mi marad ki), (3) tervezési és beszerzési alap (ajánlatok összehasonlítása), (4) ellenőrizhető teljesítés (elfogadási feltételek), (5) követhető döntések és változások, (6) átadható tudás (oktatás, üzemeltetés, továbbfejlesztés).
+
+\textbf{A dokumentumhierarchia és felelősségek} (minden szint ugyanazt a változtatást egyre részletesebben írja le):
+\begin{center}
+\begin{tikzpicture}[
+    node distance=5mm,
+    box/.style={draw=solcolor!70, fill=solcolor!5, rounded corners=3pt, inner xsep=6pt, inner ysep=4pt, text width=12.6cm, font=\footnotesize, align=left},
+    arr/.style={->, >=Stealth, thick, solcolor!75}
+]
+    \node[box] (uis) {\textbf{1. Üzleti igényspecifikáció (ÜIS)} \hfill {\color{black!60}Felelős: Megrendelő} \\ \textit{Miért változtatunk, és milyen eredményt várunk?} -- Pl.: Csökkenjen a hiánypótlásos vizsgálatkérések aránya.};
+    \node[box, below=of uis] (ks) {\textbf{2. Követelményspecifikáció (KS)} \hfill {\color{black!60}Felelős: Megrendelő} \\ \textit{Mit teljesítsen ellenőrizhetően a rendszer?} -- Pl.: Hiányzó vizsgálattípussal a rendszer ne továbbítsa a kérést.};
+    \node[box, below=of ks] (fs) {\textbf{3. Funkcionális specifikáció (FS)} \hfill {\color{black!60}Felelős: Megoldásszállító} \\ \textit{Hogyan működjön részletesen a funkció?} -- Pl.: Beküldéskor mezőellenőrzés, hibaüzenet és javítási lehetőség.};
+    \node[box, below=of fs] (rt) {\textbf{4. Rendszerterv $\rightarrow$ Tesztelés $\rightarrow$ Üzemeltetés} \hfill {\color{black!60}Felelős: Megoldásszállító} \\ \textit{Milyen műszaki megoldással, hogyan ellenőrizve (pl.\ üres mezővel való próba), hogyan üzemeltetve?}};
+    \draw[arr] (uis) -- (ks);
+    \draw[arr] (ks) -- (fs);
+    \draw[arr] (fs) -- (rt);
+    \draw[arr, dashed, black!55] (rt.east) -- ++(0.45,0) |- node[pos=0.25, right, font=\scriptsize, text width=1.9cm, align=left] {Visszacsatolás és változáskövetés} (uis.east);
+\end{tikzpicture}
+\end{center}
+\end{solution}
+\end{exercise}
