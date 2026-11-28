@@ -1,0 +1,264 @@
+% Kezirasos gyakorlati jelolesek
+\newcommand{\mat}[1]{\underline{\underline{#1}}}
+\newcommand{\vect}[1]{\underline{#1}}
+\newcommand{\detm}[1]{\det\left(#1\right)}
+\newcommand{\rankm}[1]{\operatorname{rank}\left(#1\right)}
+\newcommand{\adjm}[1]{\operatorname{adj}\left(#1\right)}
+\newcommand{\RePart}[1]{\operatorname{Re}\left\{#1\right\}}
+\newcommand{\ImPart}[1]{\operatorname{Im}\left\{#1\right\}}
+\newcommand{\step}[1]{\textbf{#1)}\space}
+
+% Megoldasok szine es kornyezetek
+\definecolor{solcolor}{HTML}{0B3D91}
+
+\newcounter{exercise}[section]
+\renewcommand{\theexercise}{\thesection.\arabic{exercise}}
+
+% Dinamikus tanulasi ido becsles (osszesen, fejezetenkent, feladatonkent)
+\newcounter{totallearntime}
+\newcounter{seclearntime}
+
+\makeatletter
+\@ifundefined{ifblankworksheet}{%
+    \newif\ifblankworksheet
+    \blankworksheetfalse
+}{}
+\newcount\learn@hrs
+\newcount\learn@mins
+\newcount\learn@tmp
+\newcount\learn@sum
+\newcount\learn@idx
+\newcommand{\formatlearntime}[1]{%
+    \learn@hrs=#1\relax
+    \divide\learn@hrs by 60\relax
+    \learn@mins=#1\relax
+    \multiply\learn@hrs by -60\relax
+    \advance\learn@mins by \learn@hrs
+    \learn@hrs=#1\relax
+    \divide\learn@hrs by 60\relax
+    \ifnum\learn@hrs>0
+        $\sim$\the\learn@hrs\space óra%
+        \ifnum\learn@mins>0 \space\the\learn@mins\space perc\fi
+    \else
+        $\sim$\the\learn@mins\space perc%
+    \fi
+}
+
+\newcommand{\addlearntime}[1]{%
+    \addtocounter{totallearntime}{#1}%
+    \addtocounter{seclearntime}{#1}%
+}
+
+\newcommand{\recordextime}[1]{%
+    \immediate\write\@auxout{\string\expandafter\string\gdef\string\csname\space ex@time@\thesection @\arabic{exercise}\string\endcsname{#1}}%
+}
+
+\newcommand{\sec@time@badge}{%
+    \@ifundefined{sec@time@\thesection}{}{%
+        \ifnum\csname sec@time@\thesection\endcsname>0
+            \hspace{0.45em plus 1fill}\mbox{\textnormal{\footnotesize\color{black!55}(\formatlearntime{\csname sec@time@\thesection\endcsname})}}%
+        \fi
+    }%
+}
+
+\newcommand{\totallearntimetext}{%
+    \@ifundefined{total@learn@time}{%
+        (számítás folyamatban...)%
+    }{%
+        \ifnum\total@learn@time>0
+            \formatlearntime{\total@learn@time}%
+        \else
+            --%
+        \fi
+    }%
+}
+
+\newcommand{\seclearntimetext}[1]{%
+    \@ifundefined{sec@time@#1}{--}{%
+        \ifnum\csname sec@time@#1\endcsname>0
+            \formatlearntime{\csname sec@time@#1\endcsname}%
+        \else
+            --%
+        \fi
+    }%
+}
+
+\newcommand{\ifseclearntimepos}[3]{%
+    \@ifundefined{sec@time@#1}{#3}{%
+        \ifnum\csname sec@time@#1\endcsname>0 #2\else #3\fi
+    }%
+}
+
+\newcommand{\dailyavglearntime}[1]{%
+    \@ifundefined{total@learn@time}{--}{%
+        \ifnum\total@learn@time>0
+            \learn@tmp=\total@learn@time\relax
+            \advance\learn@tmp by #1\relax
+            \advance\learn@tmp by -1\relax
+            \divide\learn@tmp by #1\relax
+            \formatlearntime{\learn@tmp}%
+        \else
+            --%
+        \fi
+    }%
+}
+
+\newcommand{\exrangetime}[3]{%
+    \learn@sum=0\relax
+    \learn@idx=#2\relax
+    \@whilenum\learn@idx<#3\do{%
+        \@ifundefined{ex@time@#1@\the\learn@idx}{}{%
+            \advance\learn@sum by \csname ex@time@#1@\the\learn@idx\endcsname\relax
+        }%
+        \advance\learn@idx by 1\relax
+    }%
+    \@ifundefined{ex@time@#1@#3}{}{%
+        \advance\learn@sum by \csname ex@time@#1@#3\endcsname\relax
+    }%
+    \ifnum\learn@sum>0
+        \formatlearntime{\learn@sum}%
+    \else
+        --%
+    \fi
+}
+
+\newif\ifblank@sec@pending
+\blank@sec@pendingfalse
+\newif\ifblank@sec@numbered
+\blank@sec@numberedtrue
+\newcommand{\blank@sec@title}{}
+
+\ifblankworksheet
+    \RenewDocumentCommand{\section}{s o m}{%
+        \IfBooleanTF{#1}{%
+            \global\blank@sec@numberedfalse
+            \gdef\blank@sec@title{#3}%
+        }{%
+            \stepcounter{section}%
+            \global\blank@sec@numberedtrue
+            \IfValueTF{#2}{%
+                \gdef\blank@sec@title{#2}%
+            }{%
+                \gdef\blank@sec@title{#3}%
+            }%
+        }%
+        \global\blank@sec@pendingtrue
+    }
+    \newcommand{\blankemitbookmarks}{%
+        \edef\blank@curpage{\the\numexpr\ReadonlyShipoutCounter+1\relax}%
+        \ifblank@sec@pending
+            \global\blank@sec@pendingfalse
+            \ifblank@sec@numbered
+                \bookmark[level=1, bold, open=false, page=\blank@curpage, view={XYZ null \calc{\paperheight} null}]{\thesection. \blank@sec@title}%
+            \else
+                \bookmark[level=1, bold, open=false, page=\blank@curpage, view={XYZ null \calc{\paperheight} null}]{\blank@sec@title}%
+            \fi
+        \fi
+        \bookmark[level=2, page=\blank@curpage, view={XYZ null \calc{\paperheight} null}]{\theexercise. feladat}%
+    }
+\else
+    \NewCommandCopy{\origsection}{\section}
+    \RenewDocumentCommand{\section}{s o m}{%
+        \ifnum\value{section}>0
+            \immediate\write\@auxout{\string\expandafter\string\gdef\string\csname\space sec@time@\thesection\string\endcsname{\the\value{seclearntime}}}%
+        \fi
+        \setcounter{seclearntime}{0}%
+        \IfBooleanTF{#1}{%
+            \origsection*{#3}%
+        }{%
+            \IfValueTF{#2}{%
+                \origsection[#2]{#3\texorpdfstring{\sec@time@badge}{}}%
+            }{%
+                \origsection[#3]{#3\texorpdfstring{\sec@time@badge}{}}%
+            }%
+        }%
+    }
+
+    \AtEndDocument{%
+        \ifnum\value{section}>0
+            \immediate\write\@auxout{\string\expandafter\string\gdef\string\csname\space sec@time@\thesection\string\endcsname{\the\value{seclearntime}}}%
+        \fi
+        \immediate\write\@auxout{\string\gdef\string\total@learn@time{\the\value{totallearntime}}}%
+    }
+\fi
+
+% Forrasfajl-alapu osszesitett ido-lekerdezes (gyakorlat + elmelet a tanulasi utemtervhez)
+\directlua{learntime = dofile(kpse.find_file('learntime.lua') or 'learntime.lua')}
+
+\newcommand{\formatlearntime@or@dash}[1]{%
+    \edef\learn@val{\directlua{tex.print(#1)}}%
+    \ifnum\learn@val>0
+        \formatlearntime{\learn@val}%
+    \else
+        --%
+    \fi
+}
+\newcommand{\planpractotaltext}{\formatlearntime@or@dash{learntime.total('prac')}}
+\newcommand{\plantheototaltext}{\formatlearntime@or@dash{learntime.total('theo')}}
+\newcommand{\planalltotaltext}{\formatlearntime@or@dash{learntime.total('all')}}
+\newcommand{\planalldailyavg}[1]{\formatlearntime@or@dash{learntime.daily('all', #1)}}
+\newcommand{\plansectime}[2]{\formatlearntime@or@dash{learntime.sec('#1', #2)}}
+\newcommand{\ifplansecpos}[4]{%
+    \ifnum\directlua{tex.print(learntime.sec('#1', #2))}>0 #3\else #4\fi
+}
+\newcommand{\planexrangetime}[4]{\formatlearntime@or@dash{learntime.exrange('#1', #2, #3, #4)}}
+\makeatother
+
+\newif\ifblankfirstex
+\blankfirstextrue
+\newsavebox{\blankexbox}
+
+\ifblankworksheet
+    \NewDocumentEnvironment{exercise}{o}{%
+        \ifblankfirstex
+            \global\blankfirstexfalse
+        \else
+            \clearpage
+        \fi
+        \refstepcounter{exercise}%
+        \blankemitbookmarks
+        \begin{lrbox}{\blankexbox}%
+        \begin{minipage}{\textwidth}%
+        \setlength{\parskip}{4pt}%
+        \noindent\textbf{\theexercise.\ feladat}%
+        \par\nopagebreak\smallskip\noindent
+    }{%
+        \end{minipage}%
+        \end{lrbox}%
+        \noindent\makebox[\textwidth][c]{%
+            \begin{tikzpicture}[baseline=0pt]
+                \node[fill=white, draw=black!22, line width=0.45pt, rounded corners=2pt, inner xsep=5mm, inner ysep=4mm, outer sep=0pt] {\usebox{\blankexbox}};
+            \end{tikzpicture}%
+        }\par
+    }
+    \NewDocumentEnvironment{sectionnote}{+b}{}{\ignorespacesafterend}
+\else
+    \NewDocumentEnvironment{exercise}{o}{%
+        \refstepcounter{exercise}%
+        \par\medskip\noindent\textbf{\theexercise.\ feladat}%
+        \IfValueT{#1}{%
+            \addlearntime{#1}%
+            \recordextime{#1}%
+            \space{\small\color{black!55}(\formatlearntime{#1})}%
+        }%
+        \par\nopagebreak\smallskip\noindent
+    }{\par\medskip}
+    \NewDocumentEnvironment{sectionnote}{+b}{#1}{\ignorespacesafterend}
+\fi
+
+\newlist{subex}{enumerate}{1}
+\setlist[subex]{label=\alph*., leftmargin=2em, itemsep=3pt, topsep=4pt, parsep=2pt}
+
+\ifshowsolutions
+    \NewDocumentEnvironment{solution}{+b}{%
+        \par\smallskip
+        \begingroup
+        \color{solcolor}%
+        #1%
+        \par
+        \endgroup
+        \medskip
+    }{\ignorespacesafterend}
+\else
+    \NewDocumentEnvironment{solution}{+b}{}{\ignorespacesafterend}
+\fi

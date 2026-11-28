@@ -1,0 +1,22 @@
+%! TeX program = lualatex
+\documentclass[11pt,a4paper]{article}
+
+\newif\ifshowsolutions
+\showsolutionstrue
+\newcommand{\doctype}{Elmélet}
+
+\input{preamble}
+
+\begin{document}
+\pagenumbering{gobble}
+\maketitle
+\tableofcontents
+\newpage
+\input{studyplan}
+\newpage
+\pagenumbering{arabic}
+\pagestyle{fancy}
+
+\input{content/theory}
+
+\end{document}

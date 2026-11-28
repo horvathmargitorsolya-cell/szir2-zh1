@@ -1,0 +1,9 @@
+*.swp
+*.aux
+*.dvi
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.toc
+*.synctex*

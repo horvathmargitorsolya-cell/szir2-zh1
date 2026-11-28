@@ -1,0 +1,28 @@
+\section{Alapvető differenciálegyenletek}
+
+% Forrás: Mintafeladat 3
+\begin{exercise}[15]
+Oldja meg az alábbi elsőrendű, állandó együtthatós lineáris differenciálegyenletet a megadott kezdeti feltétellel ($t \ge 0$):
+\[
+\dot{y}(t) + 2y(t) = 4, \qquad y(0) = 0
+\]
+Határozza meg továbbá a rendszer $\tau$ időállandóját!
+\begin{solution}
+\step{1} Homogén megoldás ($\dot{y}_h + 2y_h = 0$):
+\[
+\lambda + 2 = 0 \implies \lambda = -2 \implies y_h(t) = C e^{-2t}, \qquad \tau = \frac{1}{2} = \boxed{0{,}5\text{ s}}.
+\]
+\step{2} Partikuláris megoldás (állandósult érték, $\dot{y}_p = 0$):
+\[
+2y_p = 4 \implies y_p(t) = 2.
+\]
+\step{3} Általános megoldás és kezdeti feltétel:
+\[
+y(t) = y_h(t) + y_p(t) = C e^{-2t} + 2, \qquad y(0) = C + 2 = 0 \implies C = -2.
+\]
+Végeredmény:
+\[
+\boxed{y(t) = 2\left(1 - e^{-2t}\right)}
+\]
+\end{solution}
+\end{exercise}

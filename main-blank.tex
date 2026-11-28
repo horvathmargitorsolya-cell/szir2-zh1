@@ -1,0 +1,35 @@
+%! TeX program = lualatex
+\documentclass[11pt,a4paper]{article}
+
+\newif\ifshowsolutions
+\showsolutionsfalse
+\newif\ifblankworksheet
+\blankworksheettrue
+\newcommand{\doctype}{Gyakorló munkafüzet}
+
+\input{preamble}
+
+\hypersetup{
+    pdftitle={\subject\ (\coursecode) -- \examtitle\ -- \doctype},
+    pdfpagemode=UseOutlines,
+}
+
+\AddToHook{shipout/background}{%
+    \put(0,-\paperheight){%
+        \begin{tikzpicture}[baseline=0pt]
+            \useasboundingbox (0,0) rectangle (\paperwidth,\paperheight);
+            \clip (0,0) rectangle (\paperwidth,\paperheight);
+            \draw[step=5mm, color=black!16, line width=0.35pt, yshift=2mm]
+                (0,-5mm) grid (\paperwidth,\paperheight);
+            \draw[fill=white, draw=black!45, line width=0.6pt]
+                (\paperwidth - 18.5mm, \paperheight - 10mm) circle[radius=3.5mm];
+        \end{tikzpicture}%
+    }%
+}
+
+\begin{document}
+\pagestyle{empty}
+
+\input{content}
+
+\end{document}
