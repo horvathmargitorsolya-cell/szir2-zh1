@@ -1,0 +1,92 @@
+\section{Kórházi Információs Rendszerek követelményei}
+
+\begin{sectionnote}
+A 4. előadás a követelmények szintjeit és típusait, majd a KIR öt nagy követelménycsoportját tárgyalja: az általános működési alapkövetelményeket, a biztonságot, az architektúrát/infrastruktúrát, valamint a betegadminisztrációs és klinikai folyamatokat.
+\end{sectionnote}
+
+% Forrás: SZIR_II_2026_4_ea.pdf / 4–8., 11–12. dia
+\begin{exercise}[10]
+Mi a követelmény fogalma, milyen szintjei vannak az igénytől a funkcionális leírásig, és hogyan különülnek el a funkcionális és nem funkcionális követelmények?
+\begin{solution}
+A \textbf{követelmény} olyan rögzített, visszakereshető és ellenőrizhető elvárás, amelyet a rendszernek vagy a megvalósításnak teljesítenie kell.
+
+\textbf{Négy szint:} \textit{üzleti igény} (mitől javul a működés) $\rightarrow$ \textit{felhasználói követelmény} (mit vár a felhasználó) $\rightarrow$ \textit{rendszerkövetelmény} (mit teljesítsen a rendszer) $\rightarrow$ \textit{funkcionális leírás} (részletes felületi/eljárási működés). Egy üzleti igényhez több követelmény is tartozhat.
+
+\textbf{Tartalmi típusok:}
+\begin{itemize}[itemsep=1pt, topsep=2pt]
+    \item \textbf{Funkcionális követelmény} (mit tesz / mit tilos tennie a rendszernek):
+    \begin{itemize}[itemsep=0pt, topsep=1pt]
+        \item \textit{Felhasználói felület:} adatbevitel, megjelenítés, visszajelzés (pl.\ hiányzó mező jelzése).
+        \item \textit{Adatfeldolgozás:} számítások, döntési szabályok (pl.\ heti statisztika).
+        \item \textit{Adattárolás és elérés:} rögzítés, lekérdezés, verziók visszakeresése.
+        \item \textit{Ellenőrzés és vezérlés:} jogosultsági, adat- és folyamatkontrollok.
+    \end{itemize}
+    \item \textbf{Nem funkcionális követelmény} (minőségi jellemzők és kötöttségek):
+    \begin{itemize}[itemsep=0pt, topsep=1pt]
+        \item \textit{Termékkövetelmény:} válaszidő, rendelkezésre állás, használhatóság.
+        \item \textit{Szervezeti követelmény:} technológiai környezet, átadási rend.
+        \item \textit{Külső követelmény:} adatvédelmi előírások, szabványos interfész (pl.\ DICOM, HL7).
+    \end{itemize}
+\end{itemize}
+\end{solution}
+\end{exercise}
+
+% Forrás: SZIR_II_2026_4_ea.pdf / 14–20. dia
+\begin{exercise}[10]
+Melyek a KIR általános alapkövetelményei (időkezelés, naplózás, adatverziók, törzs- és eseményadatok, kódszótárak)?
+\begin{solution}
+Az alapkövetelmények több modult érintő, egységes működést biztosító elvárások:
+\begin{itemize}[itemsep=1pt, topsep=2pt]
+    \item \textbf{Azonosítók és időkezelés:} egységes beteg-/esemény-/dokumentumhivatkozások; az \textit{esemény ideje} és a \textit{rögzítés ideje} elkülönül; a kapcsolódó rendszerek órája szinkronizált.
+    \item \textbf{Tranzakció- és eseménynaplózás:} az adatrögzítés, módosítás, hozzáférés, jóváhagyás és adatátadás ellenőrizhető nyoma (időpont, szereplő, objektum, művelet, eredmény), elkülönített és módosítás ellen védett tárolással.
+    \item \textbf{Adatverziók és változáskövetés:} korábbi változatok rekonstruálhatósága, állapotfüggő műveletek (piszkozat vs.\ lezárt), adatkörönkénti helyesbítési/archiválási szabályok.
+    \item \textbf{Törzsadat vs.\ eseményadat:} a \textit{törzsadat} ismételten használt referenciaadat (pl.\ szervezeti egység, vizsgálati katalógus -- hatálybalépéssel és történeti változattal); az \textit{eseményadat} konkrét történés (pl.\ kérés, betegmozgás, lelet).
+    \item \textbf{Kódszótárak:} verziózott, érvényességi idejű szakmai és finanszírozási kódrendszerek (BNO, OENO, HBCS, ICPC), mert verzió nélkül a régi adatok jelentése eltorzul.
+    \item \textbf{Dokumentumvédelem:} az exportált és nyomtatott leletre is vonatkozik; a tűzfal nem helyettesíti a jogosultságkezelést.
+\end{itemize}
+\end{solution}
+\end{exercise}
+
+% Forrás: SZIR_II_2026_4_ea.pdf / 22–30. dia; SZIR_II_2026_5_ea.pdf / 21–23. dia
+\begin{exercise}[10]
+Hogyan épül fel a KIR biztonsági követelményrendszere (CIA-triád, azonosítás vs.\ hitelesítés vs.\ feljogosítás, SSO, RBAC és CRUD)?
+\begin{solution}
+Az információbiztonság három alappillére a \textbf{bizalmasság} (illetéktelen ne lássa), a \textbf{sértetlenség} (jogosulatlan ne módosítsa) és a \textbf{rendelkezésre állás} (a jogosult elérje).
+
+\textbf{Három különálló biztonsági lépcső:}
+\begin{enumerate}[itemsep=1pt, topsep=2pt]
+    \item \textbf{Azonosítás:} ki jelentkezik (felhasználói azonosító).
+    \item \textbf{Hitelesítés (authentikáció):} a kilét bizonyítása (jelszó, birtokolt eszköz, vagy valóban eltérő tényezőkre épülő MFA -- két külön jelszó nem két tényező!). A NIS-2 jelszókezelési és kompromittálódási szabályokat is előír. Az \textbf{SSO (egyszeri bejelentkezés)} egy belépéssel több alkalmazás elérését adja, de a jogosultsági döntés ettől független marad.
+    \item \textbf{Feljogosítás (authorizáció):} mit végezhet a belépett szereplő a szerepköre (\textbf{RBAC}), az adatkör, a szervezeti egység és a dokumentumállapot alapján. A \textbf{CRUD-mátrix} szerepkörönként és adatobjektumonként rögzíti az engedett műveleteket (\textbf{C}reate, \textbf{R}ead, \textbf{U}pdate, \textbf{D}elete).
+\end{enumerate}
+\textbf{Sürgősségi kivétel (,,break-the-glass''):} rendkívüli hozzáférés indoklással, időkorláttal és szigorú utólagos naplóellenőrzéssel.
+\end{solution}
+\end{exercise}
+
+% Forrás: SZIR_II_2026_4_ea.pdf / 33–40. dia
+\begin{exercise}[10]
+Milyen fő architekturális és infrastrukturális követelmények vonatkoznak egy KIR-re (rétegek, interfészek, mentés vs.\ archiválás, monitorozás és SLA)?
+\begin{solution}
+\begin{itemize}[itemsep=1pt, topsep=2pt]
+    \item \textbf{Réteges architektúra:} kliens-, alkalmazás-, adat- és integrációs réteg szétválasztása. A \textbf{skálázhatóság} a növekvő terhelés kezelését, a \textbf{redundancia} a tartalékelemeket, a \textbf{hibatűrés} pedig a hiba melletti előírt működést jelenti.
+    \item \textbf{Interfészek és üzenetkezelés:} a kommunikációs interfészhez meg kell adni a partnert, irányt, azonosítót, szabványt/verziót, visszaigazolást, újraküldést és duplikációkezelést. A ,,HL7/\allowbreak DICOM-kompatibilis'' állítás önmagában nem elég; az interoperabilitás egyező értelmezést is követel.
+    \item \textbf{Infrastruktúra és fizikai védelem:} kiszolgálók, hálózat, tárolás, géptermi hűtés, tűzvédelem, szünetmentesítés.
+    \item \textbf{Mentés vs.\ archiválás vs.\ visszatöltés:} a \textit{mentés} helyreállítható másolat (megengedett adatvesztési időablakkal és célzott helyreállítási idővel, kipróbált visszatöltéssel); az \textit{archiválás} hosszú távú megőrzés és visszakereshetőség.
+    \item \textbf{Monitorozás és SLA:} állapot- és kapacitásmérés, küszöbérték-riasztás, naplózott távfelügyelet. Az \textbf{SLA} rögzíti a szolgáltatási időablakot, rendelkezésre állást és hibaelhárítási határidőket (külön kezelve a bejelentést, a megkezdést és a helyreállítást).
+\end{itemize}
+\end{solution}
+\end{exercise}
+
+% Forrás: SZIR_II_2026_4_ea.pdf / 42–50. dia
+\begin{exercise}[10]
+Melyek a betegadminisztráció, a klinikai dokumentáció és az elektronikus vizsgálatkérés kulcskövetelményei a KIR-ben?
+\begin{solution}
+\begin{itemize}[itemsep=1pt, topsep=2pt]
+    \item \textbf{Betegazonosítás:} egy személy, egy betegrekord és egy ellátási esemény eltérő fogalom. Kezelni kell az ideiglenes azonosítót, a demográfiai történetet és a duplikált rekordok naplózott összevonását/szétválasztását.
+    \item \textbf{ADT (felvétel, áthelyezés, elbocsátás):} betegmozgások és ágy-/osztályállapotok követése, téves mozgás helyesbítése; az elbocsátás és a finanszírozási esetlezárás külön esemény is lehet.
+    \item \textbf{Előjegyzés:} erőforrások (szakember, helyiség, eszköz, időtartam) és szabad kapacitás egyeztetése; a foglalás, az érkezés és az ellátás megkezdése külön esemény.
+    \item \textbf{Klinikai dokumentáció (EHR), ápolás és gyógyszerelés:} sablonok, állapotok (piszkozat/jóváhagyott), verziókövetés; az elrendelés és a tényleges beadás/elvégzés (vagy elmaradás oka) külön dokumentálandó.
+    \item \textbf{Elektronikus vizsgálatkérés és kivételek:} egyedi kérésazonosító, beküldési ellenőrzés, státuszkövetés és eredménykapcsolás. Rögzíteni kell a \textit{kivételes eseteket}: hiányos kérés, visszavonás határideje, módosult lelet értesítése, rendszerkiesés alatti átmeneti rend és utólagos egyeztetés.
+\end{itemize}
+\end{solution}
+\end{exercise}

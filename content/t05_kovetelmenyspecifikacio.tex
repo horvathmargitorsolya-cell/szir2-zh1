@@ -1,0 +1,97 @@
+\section{A követelményspecifikáció (KS)}
+
+\begin{sectionnote}
+Az 5. előadás a követelményspecifikáció (KS) 10 fejezetes szerkezetét, a követelmények egyértelmű és ellenőrizhető megfogalmazását, a MoSCoW-priorizálást, a nyomon követhetőségi mátrixot és a jóváhagyás utáni változáskezelést ismerteti.
+\end{sectionnote}
+
+% Forrás: SZIR_II_2026_5_ea.pdf / 6–10. dia; SZIR_II_2026_1_ea.pdf / 17. dia
+\begin{exercise}[8]
+Mi a követelményspecifikáció (KS) szerepe a beszerzésben és a fejlesztésben, és melyik 10 fejezetből épül fel?
+\begin{solution}
+A \textbf{követelményspecifikáció (KS)} a megrendelői oldalon készülő, egyeztetett és ellenőrizhető rendszerelvárások gyűjteménye. Kijelöli a hatókört, közös értelmezési alapot ad az ajánlatok összehasonlításához (tender), a tervezéshez, valamint megalapozza a tesztelést és az átvételt.
+
+\textbf{A 10 javasolt fejezet:}
+\begin{multicols}{2}
+\begin{enumerate}[itemsep=1pt, topsep=2pt]
+    \item Dokumentumadatok és cél
+    \item Hatókör és környezet
+    \item Funkcionális követelmények
+    \item Adatok és rendszerkapcsolatok
+    \item Jogosultságok és naplózás
+    \item Minőség és üzemeltetés
+    \item Prioritások és függőségek
+    \item Elfogadás és nyomon követés
+    \item Feltételezések és nyitott kérdések
+    \item Jóváhagyás és változások
+\end{enumerate}
+\end{multicols}
+A hatókörben a kizárások mellett (pl.\ diagnosztikai készülék vezérlése) a szükséges külső rendszerkapcsolatokat is rögzíteni kell.
+\end{solution}
+\end{exercise}
+
+% Forrás: SZIR_II_2026_5_ea.pdf / 12–16., 25–27. dia
+\begin{exercise}[10]
+Hogyan kell megfogalmazni egy követelményt, milyen mezőkből áll a követelményrekord, és hogyan tesszük ellenőrizhetővé a nem funkcionális elvárásokat?
+\begin{solution}
+\textbf{A követelmény megfogalmazási sablonja:}
+\textit{,,A rendszernek [feltétel esetén] [egy konkrét műveletet vagy eredményt] kell biztosítania.''}
+Egy azonosítóhoz (pl.\ \texttt{F-01}) \textbf{egyetlen önállóan ellenőrizhető elvárás} tartozhat; az indoklást és forrást külön mezőben rögzítjük.
+
+\textbf{Egy követelményrekord mezői:} azonosító és típus, követelmény szövege, forrás és indoklás (kapcsolat az üzleti igénnyel, pl.\ \texttt{ÜI-01}), prioritás és állapot, elfogadási feltétel.
+
+\textbf{Pontatlan vs.\ ellenőrizhető elvárás:}
+\begin{itemize}[itemsep=1pt, topsep=2pt]
+    \item \textit{,,Legyen gyors''} $\rightarrow$ \texttt{NF-01}: 100 egyidejű felhasználó és 10\,000 kérés mellett, 1\,000 mérés 95\%-ában a státuszlista betöltése legfeljebb 2 másodperc legyen (elfogadás: $\ge 950$ sikeres mérés).
+    \item \textit{,,Mindent naplózzon''} $\rightarrow$ minden státuszváltozásnál rögzítse a kérésazonosítót, az időpontot és a változás forrását.
+\end{itemize}
+\end{solution}
+\end{exercise}
+
+% Forrás: SZIR_II_2026_5_ea.pdf / 17–24. dia
+\begin{exercise}[8]
+Milyen elemeket kell dokumentálni a KS-ben az adatok, a rendszerkapcsolatok és a jogosultságok terén?
+\begin{solution}
+A ,,legyen integráció'' állítás nem elég: rögzíteni kell a küldő és fogadó rendszert, az összekötő azonosítókat (beteg, ellátási esemény, kérés), az átadott adatokat, a várt választ (nyugta, státusz, lelet), valamint a hibakezelést (újraküldés, duplikációkezelés).
+
+A \textbf{CRUD-mátrix} szerepkörönként és adatobjektumonként (pl.\ kérés piszkozata, beküldött kérés, státusz, végleges lelet, törzsadat) jelöli az engedett műveleteket, amelyet \textbf{állapotfüggő és adatkörre vonatkozó szabályok} egészítenek ki (pl.\ a kérőorvos a saját piszkozatát \texttt{CRUD}-olhatja, a beküldött kérést már csak olvashatja \texttt{R}).
+\end{solution}
+\end{exercise}
+
+% Forrás: SZIR_II_2026_5_ea.pdf / 28–32. dia
+\begin{exercise}[8]
+Hogyan működik a MoSCoW-priorizálás, és miben különbözik a prioritás, az állapot és a függőség?
+\begin{solution}
+A három fogalom külön kérdésre válaszol:
+\begin{itemize}[itemsep=1pt, topsep=2pt]
+    \item \textbf{Prioritás (MoSCoW):} az adott kiadásból való elhagyás következményét fejezi ki:
+    \begin{itemize}[itemsep=0pt, topsep=1pt]
+        \item \textbf{M -- Must Have:} nélkülözhetetlen, hiányában a rendszer nem fogadható el (pl.\ \texttt{F-01} blokkolás).
+        \item \textbf{S -- Should Have:} fontos, de átmeneti kerülőmegoldással halasztható (pl.\ késői státuszriasztás $\rightarrow$ munkalista ellenőrzése).
+        \item \textbf{C -- Could Have:} hasznos kiegészítés, kapacitáshiánynál elsőként halasztható (pl.\ kedvenc szűrők mentése).
+        \item \textbf{W -- Won't Have this time:} ebben a kiadásban tudatosan nem készül el (pl.\ mobilalkalmazás).
+    \end{itemize}
+    \item \textbf{Állapot:} a dokumentum-/egyeztetési státusz (tervezet, egyeztetés alatt, jóváhagyott, elvetett) -- egy \textit{Must} követelmény is lehet még egyeztetés alatt.
+    \item \textbf{Függőség:} másik követelmény vagy külső szolgáltatás előfeltétele (a \textit{Must} teljesítéséhez a függőségeit is biztosítani kell).
+\end{itemize}
+\end{solution}
+\end{exercise}
+
+% Forrás: SZIR_II_2026_5_ea.pdf / 33–39. dia
+\begin{exercise}[8]
+Mi a nyomon követhetőségi mátrix szerepe, hogyan kapcsolódik a tenderdokumentációhoz, és hogyan kezeljük a feltételezéseket és nyitott kérdéseket?
+\begin{solution}
+\textbf{Elfogadási feltétel és nyomon követhetőségi mátrix:} minden követelményhez előre rögzítjük a kiinduló helyzetet, a műveletet, az elvárt eredményt és a bizonyítékot (pl.\ \texttt{F-01} esetén nem elég a hibaüzenet, ellenőrizni kell, hogy a kérés tényleg nem jutott el a diagnosztikához). A mátrix mindkét irányban összeköti az \textbf{üzleti igényt $\leftrightarrow$ követelményt $\leftrightarrow$ megvalósítási elemet $\leftrightarrow$ tesztet $\leftrightarrow$ bizonyítékot}. A tenderben az ajánlattevő válasza és az átvételi igazolás is ugyanahhoz a követelményazonosítóhoz kötődik.
+
+\textbf{Bizonytalanságok elkülönítése:} \textit{tény} (igazolt), \textit{korlát} (rögzített megkötés), \textit{feltételezés} (igazolandó tervezési alap -- nem válhat észrevétlenül végleges előírássá), \textit{függőség} (külső előfeltétel), \textit{nyitott kérdés} (felelős és határidő szükséges a lezárásához).
+\end{solution}
+\end{exercise}
+
+% Forrás: SZIR_II_2026_5_ea.pdf / 40–44. dia
+\begin{exercise}[8]
+Milyen minőségi ellenőrzésen és jóváhagyási folyamaton megy át a KS, és hogyan történik a jóváhagyás utáni változáskezelés?
+\begin{solution}
+\textbf{Minőségi kritériumok:} egyértelműség, önálló ellenőrizhetőség, teljesség, konzisztencia (el\-lent\-mon\-dás-mentesség), megvalósíthatóság és nyomon követhetőség. Külön vizsgálat a \textit{követelmények validálása} (valós igényt írnak-e le?), a \textit{dokumentum ellenőrzése} (teljes és ellentmondásmentes-e?), a \textit{teljesítés igazolása} és az \textit{elfogadás}.
+
+\textbf{Jóváhagyás és változáskezelés:} a jóváhagyás egy azonosított dokumentumverzió közös (szakmai, informatikai, biztonsági, üzemeltetési) elfogadása, amely a következő szakasz alapja lesz. Jóváhagyás után új igény (pl.\ beküldött kérés módosíthatósága) csak dokumentált \textbf{hatásvizsgálat} (jogosultság, partner értesítése, naplózás, tesztek, költség és ütemezés felülvizsgálata) és verziózott döntés után vezethető be.
+\end{solution}
+\end{exercise}
