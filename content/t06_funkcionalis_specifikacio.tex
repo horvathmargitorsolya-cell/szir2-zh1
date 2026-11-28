@@ -1,0 +1,106 @@
+\section{A funkcionális specifikáció (FS)}
+
+\begin{sectionnote}
+A 6. előadás a megoldásszállító által készített funkcionális specifikáció (FS) kettős szerepét, 7 fejezetes szerkezetét, az adatszótárt, az állapotátmeneteket, a kivétel- és párhuzamosság-kezelést, valamint az idempotens interfészműködést mutatja be.
+\end{sectionnote}
+
+% Forrás: SZIR_II_2026_6_ea.pdf / 4–8. dia; SZIR_II_2026_1_ea.pdf / 18. dia
+\begin{exercise}[8]
+Mi a funkcionális specifikáció (FS) kettős felhasználása a fejlesztési ciklusban, és melyik 7 fő fejezetből épül fel?
+\begin{solution}
+Az FS a megoldásszállító részletes működési leírása, amely \textbf{két szerepet} tölt be: (1) fejlesztés előtt a fejlesztés és tesztelés egyeztetett alapja (az előzetes FS-jóváhagyás külön döntés), (2) átadáskor pedig a ténylegesen kiadott működés dokumentációja (a működő rendszer átvétele egy második, külön döntés). Agilis környezetben (Product Owner, BA, RE, Scrum Master) iterációnként frissül.
+
+\textbf{A 7 javasolt fejezet} (a funkció több egy képernyőnél: azonosítás, határ/működés, adatok/szabályok, kivételek/kapcsolatok, ellenőrzés/életút):
+\begin{enumerate}[itemsep=1pt, topsep=2pt]
+    \item Cél, hatókör és hivatkozások (kétirányú visszavezethetőség: $\text{ÜI} \leftrightarrow \text{K} \leftrightarrow \text{FS} \leftrightarrow \text{Teszt}$).
+    \item Szereplők, események és működési folyamat (normál és alternatív utak).
+    \item Képernyők, gombok, mezők és szabályok (adatszótár, döntési táblák).
+    \item Jogosultságok, hibák, kivételek, párhuzamosság és naplózás.
+    \item Lekérdezések, kimutatások, export és nyomtatás.
+    \item Adatátadás (interfész, idempotencia) és paraméterezés.
+    \item Ellenőrzés (tesztpéldák) és dokumentumkezelés (verzió és változási hatás).
+\end{enumerate}
+\end{solution}
+\end{exercise}
+
+% Forrás: SZIR_II_2026_6_ea.pdf / 12–19., 23–24. dia
+\begin{exercise}[10]
+Milyen elemei vannak egy szereplő-/eseményleírásnak és adatszótárnak az FS-ben, és mire szolgál a döntési tábla?
+\begin{solution}
+\begin{itemize}[itemsep=1pt, topsep=2pt]
+    \item \textbf{Szereplők és indítás:} elkülönítjük az \textit{elsődleges szereplőt} (pl.\ kérőorvos), a \textit{támogató szereplőt} (pl.\ LIS), a \textit{kiváltó eseményt} (Beküldés), az \textit{előfeltételt} (belépett, jogosult, aktív ellátás) és a \textit{sikeres utófeltételt} (rögzített, partner által nyugtázott kérés). Az előfeltétel, az adatellenőrzés és az utófeltétel eltérő fogalom!
+    \item \textbf{Adatszótár és mezőjegyzék:} minden mezőnél rögzítjük az azonosítóját (pl.\ \texttt{testCode}, \texttt{urgency}), típusát, forrását (csak olvasható vs.\ szerkeszthető), alapértékét, kötelezőségét és ellenőrzési szabályát (pl.\ \texttt{urgencyReason} csak \texttt{URGENT} esetén kötelező).
+    \item \textbf{Döntési tábla:} az összetett szabályok és határértékek egyértelmű rögzítése (pl.\ két vizit között $\ge 28$ nap kell: 27 nap $\rightarrow$ eltérés; 28 nap $\rightarrow$ rendben; hiányzó/részleges dátum $\rightarrow$ saját hiánykezelési szabály, kettős hibajelzés nélkül).
+\end{itemize}
+\end{solution}
+\end{exercise}
+
+% Forrás: SZIR_II_2026_6_ea.pdf / 20–21., 44. dia
+\begin{exercise}[10]
+Hogyan működik az állapotmodell a vizsgálatkérés életciklusában? Rajzolja fel a fő állapotokat és átmeneteket!
+\begin{solution}
+A ,,Mentve'' és a ,,Partner által nyugtázva'' különböző állapot: minden állapotváltáshoz konkrét esemény, feltétel és adathatás tartozik.
+
+\begin{center}
+\begin{tikzpicture}[
+    node distance=7mm and 10mm,
+    st/.style={draw=solcolor!75, fill=solcolor!6, rounded corners=3pt, inner xsep=6pt, inner ysep=4pt, font=\footnotesize\bfseries, align=center},
+    err/.style={draw=orange!75!black, fill=orange!8, rounded corners=3pt, inner xsep=6pt, inner ysep=4pt, font=\footnotesize\bfseries, align=center},
+    arr/.style={->, >=Stealth, thick, solcolor!80}
+]
+    \node[st] (draft) {Piszkozat};
+    \node[st, right=24mm of draft] (wait) {Átadásra vár};
+    \node[st, right=24mm of wait] (ack) {Nyugtázott};
+    \node[err, below=9mm of wait] (rej) {Elutasítva};
+
+    \draw[arr] (draft) -- node[above, font=\scriptsize, align=center] {Beküldés\\(érvényes + jog)} (wait);
+    \draw[arr] (draft) edge[loop above] node[above, font=\scriptsize] {Hiányos adat (nincs küldés)} (draft);
+    \draw[arr] (wait) -- node[above, font=\scriptsize, align=center] {Partner nyugta} (ack);
+    \draw[arr] (wait) edge[loop above] node[above, font=\scriptsize] {Timeout (ismétlés azonos kulccsal)} (wait);
+    \draw[arr] (ack) edge[loop above] node[above, font=\scriptsize] {Dupla nyugta (nincs új átmenet)} (ack);
+    \draw[arr, orange!75!black] (wait) -- node[right, font=\scriptsize, align=center] {Partner elutasít\\(ok rögzítése)} (rej);
+\end{tikzpicture}
+\end{center}
+\end{solution}
+\end{exercise}
+
+% Forrás: SZIR_II_2026_6_ea.pdf / 26–29. dia
+\begin{exercise}[10]
+Milyen szempontok szerint határozzuk meg az FS-ben a jogosultságot, a kivételkezelést és a párhuzamos műveleteket?
+\begin{solution}
+\begin{itemize}[itemsep=1pt, topsep=2pt]
+    \item \textbf{Jogosultság:} művelethez, adatkörhöz és állapothoz kötve (pl.\ asszisztens hozhat létre piszkozatot, de csak orvos küldheti be; nyugtázott kérés már csak külön változtatási folyamattal módosítható).
+    \item \textbf{Hibák és kivételek:} nem elég a hibaüzenet -- rögzíteni kell a tiltást, az adatállapotot és a következő lépést (pl.\ hiányzó adatnál a piszkozat megmarad; partner végleges elutasításánál nincs automatikus újrapróbálás, hanem javítási feladat keletkezik). A \textit{figyelmeztetés} és a \textit{blokkoló hiba} eltérő működés.
+    \item \textbf{Párhuzamos műveletek és tranzakciós határok:}
+    \begin{itemize}[itemsep=0pt, topsep=1pt]
+        \item \textit{Dupla kattintás a Beküldésre:} nem hoz létre két kérést.
+        \item \textit{Két felhasználó egyidejű szerkesztése:} verzióellenőrzés jelzi az ütközést, nincs csendes felülírás.
+        \item \textit{Mentés közbeni hálózati szakadás:} visszaolvasás tisztázza, létrejött-e a kérés; az ismétlés az eredeti kulcsot használja.
+        \item \textit{Lejárt munkamenet:} nincs védett művelet; a mentetlen adat sorsa külön szabályozott.
+    \end{itemize}
+\end{itemize}
+\end{solution}
+\end{exercise}
+
+% Forrás: SZIR_II_2026_6_ea.pdf / 30–37. dia
+\begin{exercise}[10]
+Mire kell figyelni a lekérdezések, exportok, valamint az idempotens adatátadás és paraméterezés specifikálásakor?
+\begin{solution}
+\begin{itemize}[itemsep=1pt, topsep=2pt]
+    \item \textbf{Lekérdezések és dátumhatárok:} meg kell adni a szűrőket, megjelenített oszlopokat, rendezést, üres eredmény szövegét, jogosultsági szűrést és a pontos időintervallum-határt (pl.\ félig nyitott intervallum: $\text{kezdő} \le t < \text{záró}$, időzóna megjelöléssel).
+    \item \textbf{Kimutatás, CSV-export, nyomtatás:} külön szerződés vonatkozik rájuk (pl.\ egy kérés több státuszeseményét ne számolja több kérésnek; CSV-ben biztonságos cellaértékek képletinjekció ellen; nyomtatásban oldaltörés és kérésazonosító).
+    \item \textbf{Adatátadás és idempotencia:} a mezőmegfeleltetés (\textit{mapping}) verziózott szabály (nincs találgatott helyettesítő kód). Az \textbf{idempotens működés} biztosítja, hogy ugyanazzal a kéréskulccsal érkező ismételt küldés vagy késő nyugta ne hozzon létre új kérést, azonos kulcs alatti eltérő tartalomnál pedig konfliktuskezelés történjen.
+    \item \textbf{Paraméterezés:} a változtatható működési paraméterek (pl.\ \texttt{ackTimeout}, \texttt{maxRetries}, \texttt{retryDelay}, \texttt{codeMapping\-Version}) határai, módosítási joga és hatálybalépése (folyamatban lévőkre vonatkozik-e?) az FS része.
+\end{itemize}
+\end{solution}
+\end{exercise}
+
+% Forrás: SZIR_II_2026_6_ea.pdf / 39–42. dia
+\begin{exercise}[8]
+Hogyan biztosítjuk az FS-ben a tesztlefedettséget a normál úton túl, és hogyan követjük a verziókat?
+\begin{solution}
+\textbf{Tesztlefedettség (Adott -- Amikor -- Akkor):} a normál út mellett kötelező tesztelni a szabályokat (hiányzó mező $\rightarrow$ nincs küldés, adat megmarad), a jogosultsági tiltást (asszisztens beküldési kísérlete), a késő nyugtát, a dupla küldést (idempotencia) és az időtúllépési határokat (határ előtt, rajta, utána).
+
+\textbf{Verziózás és változási hatás:} a dokumentum állapotát (tervezet $\rightarrow$ jóváhagyott alap, pl.\ \texttt{FS v1.0}, majd \texttt{v1.1}) és a szoftver állapotát (pl.\ \texttt{R1.2} kiadás) külön követjük. Egy változásazonosítóhoz (pl.\ \texttt{CR-07}) teljes hatásvizsgálat tartozik a kapcsolódó követelményekig, mezőkig, interfészekig és tesztekig. (A fájlnévben szereplő ,,végleges'' szó nem helyettesíti a verziókezelést!)
+\end{solution}
+\end{exercise}

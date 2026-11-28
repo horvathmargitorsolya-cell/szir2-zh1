@@ -1,0 +1,107 @@
+\section{Megrendeléstől a bevezetésig: megvalósítás, tesztelés és élesindulás}
+
+\begin{sectionnote}
+A 7. előadás a jóváhagyott funkcionális specifikációtól az éles üzemeltetésig vezető utat tárgyalja: fejlesztés-szervezési módszertanokat, tesztelést (V\&V, UAT, hibakezelés), a bevezetés előkészítését (paraméterezés, migráció, oktatás) és az éles indulást.
+\end{sectionnote}
+
+% Forrás: SZIR_II_2026_7_ea.pdf / 4–7., 17–18. dia
+\begin{exercise}[10]
+Miben különbözik a megvalósítás, a konfiguráció (paraméterezés) és a bevezetés, mi a rendszertervezés és a BA szerepe, valamint hogyan különül el a pontosítás, a változtatási igény és a hiba?
+\begin{solution}
+\begin{itemize}[itemsep=1pt, topsep=2pt]
+    \item \textbf{Megvalósítás vs.\ paraméterezés vs.\ bevezetés:} a \textit{megvalósítás} a követelmények szerinti tervezés és fejlesztés; a \textit{paraméterezés} a kész termék meglévő lehetőségeinek helyi beállítása (pl.\ rendelési idők, kötelező mezők); a \textit{bevezetés} ennél tágabb: adatok előkészítése, jogosultságok, interfészek ellenőrzése, oktatás és élesítés.
+    \item \textbf{Rendszertervezés és BA:} az FS az elvárt működést, a rendszertervezés a műszaki megvalósítást (komponensek, adatkezelés, integráció) dolgozza ki; a BA visszavetíti a műszaki megoldást a szakmai elvárásra (pl.\ megszakadt labor-visszajelzés esetén is legyen érthető státusza az orvosnak).
+    \item \textbf{Pontosítás vs.\ változtatás vs.\ hiba:} \textit{pontosítás} egy meglévő elvárás részletének tisztázása (pl.\ hibaüzenet szövege); \textit{változtatási igény} új vagy módosított elvárás (pl.\ utólagos kötelező indoklás); \textit{hiba} a jóváhagyott működéstől való eltérés (pl.\ tiltás ellenére beküldhető üres kérés).
+    \item \textbf{Környezetek:} fejlesztői (változtatás készül) $\rightarrow$ teszt (ismert verzióval és beállítással ellenőrizve) $\rightarrow$ oktatási (gyakorlás) $\rightarrow$ éles (valós munkavégzés).
+\end{itemize}
+\end{solution}
+\end{exercise}
+
+% Forrás: SZIR_II_2026_7_ea.pdf / 9–16. dia
+\begin{exercise}[10]
+Hasonlítsa össze a fő fejlesztés-szervezési módszertanokat (vízesés, iteratív, inkrementális, agilis/Scrum, Kanban, hibrid)!
+\begin{solution}
+{\small\renewcommand{\arraystretch}{1.25}%
+\noindent\begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Módszertan} & \textbf{Lényeg és működés} & \textbf{Előny / Korlát KIR-ben} \\
+\midrule
+\textbf{Vízesés} & Egymásra épülő, lezárt szakaszok (követelmény $\rightarrow$ terv $\rightarrow$ fejlesztés $\rightarrow$ teszt). & Világos átadási pontok; későn észlelt félreértés drágán javítható. \\
+\textbf{Iteratív} & Ugyanazon funkció ismételt kipróbálása, visszajelzése és finomítása. & Csökkenti a félreértést; önmagában nem bővíti új képességekkel a rendszert. \\
+\textbf{Inkrementális} & Használható, önálló értéket adó részek fokozatos hozzáadása. & Korai használhatóság; egy üres képernyő még nem önálló inkrementum. \\
+\textbf{Agilis / Scrum} & Rövid Sprintek ($\le 1$ hó), \textit{Product Backlog} (Product Owner), \textit{Developers}, \textit{Scrum Master}, \textit{Definition of Done}. & Gyors visszacsatolás; a \textit{Sprint Review} még nem szerződéses átvétel. \\
+\textbf{Kanban} & Oszlopos tábla, munkafolyamat és folyamatban lévő munka (WIP) korlátozása. & Láthatóvá teszi a szűk keresztmetszetet (pl.\ tesztre váró tételek torlódása). \\
+\textbf{Hibrid} & Iteratív fejlesztés + rögzített intézményi tesztelési és indulási mérföldkövek. & Össze kell hangolni a kiadásokat, oktatást és döntéseket. \\
+\bottomrule
+\end{tabularx}\par}
+\end{solution}
+\end{exercise}
+
+% Forrás: SZIR_II_2026_7_ea.pdf / 20–26. dia
+\begin{exercise}[12]
+Mi a különbség a statikus és dinamikus teszt, a verifikáció és validáció (V\&V), valamint a négy fő tesztszint és az UAT között?
+\begin{solution}
+\textbf{Statikus vs.\ dinamikus teszt:} a \textit{statikus} futtatás nélkül vizsgál (pl.\ FS közös átolvasása), a \textit{dinamikus} futtatással ellenőrzi a működést.
+
+\textbf{Verifikáció vs.\ validáció:} a \textit{verifikáció} azt vizsgálja, hogy a megoldás teljesíti-e a leírt elvárást (,,jól csináljuk-e a rendszert?''); a \textit{validáció} azt, hogy a napi munkában kielégíti-e a valós igényt (,,a jó rendszert csináljuk-e?'').
+
+\begin{center}
+\begin{tikzpicture}[
+    node distance=4mm and 6mm,
+    lvl/.style={draw=solcolor!70, fill=solcolor!6, rounded corners=2pt, inner sep=3.5pt, font=\scriptsize, align=center, text width=3.1cm},
+    arr/.style={->, >=Stealth, thin, solcolor!80}
+]
+    \node[lvl] (k) {\textbf{1. Komponens} \\ Egy egység (pl.\ mezőellenőrzés)};
+    \node[lvl, right=of k] (i) {\textbf{2. Integrációs} \\ Kapcsolt elemek (HIS $\leftrightarrow$ LIS)};
+    \node[lvl, right=of i] (r) {\textbf{3. Rendszer} \\ Teljes folyamat (végponttól végpontig)};
+    \node[lvl, right=of r] (u) {\textbf{4. Elfogadási (UAT)} \\ Szakmai felhasználók valós eseteken};
+    \draw[arr] (k) -- (i); \draw[arr] (i) -- (r); \draw[arr] (r) -- (u);
+\end{tikzpicture}
+\end{center}
+\textbf{Tesztszint vs.\ teszttípus:} a \textit{funkcionális} (mit tesz?) és \textit{nem funkcionális} (teljesítmény, helyreállítás) vizsgálat bármely szinten előfordul. A \textbf{UAT} nem bemutató: a felhasználók előre rögzített eseteket hajtanak végre, és összevetik az elvárt és tényleges eredményt.
+\end{solution}
+\end{exercise}
+
+% Forrás: SZIR_II_2026_7_ea.pdf / 25., 27–29. dia
+\begin{exercise}[8]
+Miből áll egy jó teszteset és hibajegy, hogyan különbözik a súlyosság és a prioritás, valamint a javításellenőrzés és a regressziós teszt?
+\begin{solution}
+\begin{itemize}[itemsep=1pt, topsep=2pt]
+    \item \textbf{Teszteset:} cél, kiinduló helyzet (szerepkör, adat, állapot), művelet, \textbf{előre rögzített} elvárt eredmény, tényleges eredmény és bizonyíték (normál, hibás, tiltott és kiesési esetekre is).
+    \item \textbf{Hibajegy:} környezet, verzió, szerepkör, adat, lépések, elvárt és tényleges eredmény; a tényt el kell különíteni a feltételezett októl.
+    \item \textbf{Súlyosság vs.\ prioritás:} a \textit{súlyosság} az eltérés következménye (pl.\ LIS elutasítja, de HIS sikert mutat); a \textit{prioritás} a javítás sürgőssége/sorrendje (befolyásolja az érintett kör, a kerülőmegoldás és az indulás dátuma).
+    \item \textbf{Javításellenőrzés vs.\ regresszió:} a \textit{javításellenőrzés} a korábban hibás esetet ismétli meg; a \textit{regressziós teszt} azt vizsgálja, hogy a javítás nem rontott-e el más, kapcsolódó funkciót.
+\end{itemize}
+\end{solution}
+\end{exercise}
+
+% Forrás: SZIR_II_2026_7_ea.pdf / 31–39. dia
+\begin{exercise}[10]
+Milyen lépésekből áll a KIR-bevezetés előkészítése (adat- és folyamatfelmérés, paraméterezés, migráció, interfész-értelmezés és oktatás)?
+\begin{solution}
+\begin{enumerate}[itemsep=1pt, topsep=2pt]
+    \item \textbf{Intézményi adatfelmérés:} telephelyek, osztályok, ellátóhelyek, ágyak, rendelések -- szakmai adatgazdával és hatályossági időkkel (azonos név mögött eltérő kód lehet).
+    \item \textbf{Osztályos folyamatfelmérés:} napi munka, normál út és kivételek (sürgős eset, kiesés) összevetése a célfolyamattal.
+    \item \textbf{Paraméterezés vs.\ egyedi fejlesztés:} pl.\ szakrendelési előjegyzés (hétfő 8--12, 20 perces sávok, 1 beteg/sáv) beállítható paraméterként -- tesztelése normál és tiltott esetekkel (2.\ beteg, időn kívül, kivételnap).
+    \item \textbf{Jogosultság:} szerepkör + adatkör; a menüpont elrejtése nem bizonyítja a védelmet, tiltott műveletet is próbálni kell.
+    \item \textbf{Adatmigráció vs.\ adatkonverzió:} a \textit{migráció} az adatátvitel, a \textit{konverzió} a forma/kód átalakítása a szakmai jelentés megőrzésével; próbaátvétellel és adatgazdai ellenőrzéssel.
+    \item \textbf{Interfész-értelmezés:} külön kell választani a \textit{technikai átadást} (eljutott az üzenet) és a \textit{szakmai befogadást} (a tartalom érvényes-e); időtúllépéskor kérésazonosítóval tisztázni a sorsát.
+    \item \textbf{Oktatás (és TTT -- kulcsfelhasználói képzés):} teljes feladatot tanítunk (beleértve a hibajavítást és kiesési rendet), nem csak gombokat; lehetőleg az élesedő verzión.
+\end{enumerate}
+\end{solution}
+\end{exercise}
+
+% Forrás: SZIR_II_2026_7_ea.pdf / 41–47. dia
+\begin{exercise}[10]
+Milyen átállási stratégiák léteznek, mit vizsgál a Go/No-Go döntés és az üzemzavari terv, és hogyan különül el az incidens, a probléma és a változtatás?
+\begin{solution}
+\begin{itemize}[itemsep=1pt, topsep=2pt]
+    \item \textbf{Átállási stratégiák:} \textit{pilot} (kijelölt körben való kipróbálás, akár élesben), \textit{fokozatos átállás} (egymást követő körök, régi és új együttélése), \textit{egyszeri (D-day) átállás} (teljes kör egyszerre vált).
+    \item \textbf{Éles indulási döntés (Go/No-Go):} előzetes feltételek alapján (kritikus folyamatok, adatok, jogosultságok -- pl.\ éjszakai műszak is!, oktatás, támogatás, nyitott hibák kerülőeljárása).
+    \item \textbf{Üzemzavari és visszaállási terv:} előre rögzíti a kiesési teendőket; puszta technikai visszaállás (backup) nem rendezi az időközben a LIS-ben vagy papíron keletkezett adatokat -- adategyeztetési terv kell.
+    \item \textbf{Stabilizáció:} megerősített indulás utáni támogatás; akkor zárható le, ha a kritikus működés stabil, és a napi támogatás átveszi a nyitott tételeket.
+    \item \textbf{Incidens vs.\ probléma vs.\ változtatás:} az \textit{incidens} a szolgáltatás kiesése/romlása (cél: gyors helyreállítás); a \textit{probléma} a visszatérő incidensek mögötti kiváltó ok (cél: megelőzés); a \textit{változtatás} új igény vagy tartós módosítás (hatásvizsgálattal).
+    \item \textbf{Eredménykövetés:} az indulás után visszatérünk az eredeti üzleti célhoz és sikerkritériumhoz (a csökkenő hibaszám az összes esetszámmal együtt értékelendő).
+\end{itemize}
+\end{solution}
+\end{exercise}
