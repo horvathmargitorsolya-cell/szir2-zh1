@@ -51,18 +51,37 @@ Not every exam needs all four PDFs (e.g., pure calculation exams, pure theory/or
 
 ---
 
-## 3. Course-Specific Setup *(fill in when instantiating for a course)*
+## 3. Course-Specific Setup
 
-- **Active Deliverables** *(uncheck or remove any PDF type not used for this exam)*:
-  - `[x]` `main-list.pdf` (`main-list.tex`)
-  - `[x]` `main-blank.pdf` (`main-blank.tex`)
-  - `[x]` `main-solution.pdf` (`main-solution.tex`)
-  - `[x]` `main-theory.pdf` (`main-theory.tex`)
-  - `[x]` `studyplan.tex` (1-page study plan included in list/solution/theory)
-- **Course metadata** (`data/project.tex`): set `\subject`, `\coursecode`, `\examtitle`.
-- **Practice Section Map** (`content.tex` → `content/01_...tex`, ...): document each section file and its core solution recipe so exercises remain grouped strictly by **how they are solved**.
-- **Notation & Method Conventions**: document subject-specific notation, conventions (e.g. imaginary unit `i` vs `j`, matrix/vector formatting, step numbering), and required solution steps from lectures/practices.
-- **Known Errata in `res/`**: list verified mistakes found in scanned handouts, past exams, or lecture notes under `res/`.
+- **Active Deliverables**:
+  - `[ ]` `main-list.pdf` (`main-list.tex`) — *removed (theory-only course)*
+  - `[ ]` `main-blank.pdf` (`main-blank.tex`) — *removed (theory-only course)*
+  - `[ ]` `main-solution.pdf` (`main-solution.tex`) — *removed (theory-only course)*
+  - `[x]` `main-theory.pdf` (`main-theory.tex`) — full theory study guide (`\showsolutionstrue`)
+  - `[x]` `main-theory-blank.pdf` (`main-theory-blank.tex`) — self-test question sheet (`\showsolutionsfalse`)
+  - `[x]` `studyplan.tex` — 1-page theory-only study plan included in both `main-theory.tex` and `main-theory-blank.tex`
+- **Course metadata** (`data/project.tex`):
+  - `\subject`: `Szakellátási Informatikai Rendszerek II.`
+  - `\coursecode`: *(empty — omitted cleanly in `title.tex`)*
+  - `\examtitle`: `1. ZH felkészítő`
+- **Theory Section Map** (`content/theory.tex` → `content/t01_*.tex` .. `content/t08_*.tex`):
+  - `t01_kir_alapok.tex`: A KIR fogalma, felépítése és a fejlesztési életciklus (1. ea. + dokumentumhierarchia)
+  - `t02_uzleti_problemak_igenyek.tex`: Üzleti problémák, igények feltárása és üzleti megalapozás (2. ea.)
+  - `t03_uzleti_igenyspecifikacio.tex`: Az üzleti igényspecifikáció (ÜIS) (3. ea. + 1. ea. szerkezet)
+  - `t04_kir_kovetelmenyek.tex`: Kórházi Információs Rendszerek követelményei (4. ea.)
+  - `t05_kovetelmenyspecifikacio.tex`: A követelményspecifikáció (KS) (5. ea. + 1. ea. szerkezet)
+  - `t06_funkcionalis_specifikacio.tex`: A funkcionális specifikáció (FS) (6. ea. + 1. ea. szerkezet)
+  - `t07_megrendelestol_bevezetesig.tex`: Megrendeléstől a bevezetésig: megvalósítás, tesztelés és élesindulás (7. ea.)
+  - `t08_osszefoglalo_fogalomtar.tex`: Összefoglaló táblázatok, 20–30 perces szóbeli vázlat és fogalomtár (`\addlearntime{25}`)
+- **Notation & Method Conventions**:
+  - **Language & Terminology**: Hungarian-first phrasing with standard abbreviations explained in full on first/key use (`KIR`, `ÜIS`, `KS`, `FS`, `AS-IS`, `TO-BE`, `BPMN 2.0`, `CRUD`, `RBAC`, `SSO`, `MPI`, `ADT`, `EHR`, `PACS`, `HIS`, `MoSCoW`, `V&V`, `UAT`, `TTT`, `SLA`, `TCO`, `KPI`).
+  - **Answer Style**: Short-answer exam questions paired with structured, clear Hungarian explanations (bullet points, bold key terms, concrete KIR examples such as *elektronikus vizsgálatkérés*, *PACS-képelérés*, *szakrendelési előjegyzés*, and explicit cross-phase connections) so the student can answer ZH1 short-answer questions AND speak fluently for 20–30 minutes.
+  - **TeX Constraints**: No raw `"` in TikZ; no `#` inside `solution`; no floating `figure`/`table` inside `exercise`/`solution` (use inline `tikzpicture` or `tabularx`). Compiled `main-*.pdf` files are `.gitignore`d; `.tex` sources and `res/*.pdf` are tracked.
+- **Known Errata & Deduplication in `res/`**:
+  - `SZIR_II_2026_5_ea.pdf` p. 2: Agenda slide copy-pasted from Lecture 4 (*Kórházi Informatikai Rendszerek követelményei*).
+  - `SZIR_II_2026_6_ea.pdf`: duplicate slides on p. 11 & p. 14 (*A hatókör határai*), duplicate slides on p. 16 & p. 17 (*3. Adatmezők és adatszótár*), and typo on p. 43 (*Összefoglalál*).
+  - `SZIR_II_2026_7_ea.pdf` p. 3: slide title says *A követelményspecifikáció helye a fejlesztési folyamatban* instead of megvalósítás/bevezetés.
+  - **Deduplicated cross-lecture overlaps**: 3-level specification hierarchy & roles (1/3/5/6), problem/need/stakeholders/AS-IS/TO-BE/risks (2/3), CRUD/PACS/logging examples (4/5). All merged sources are cited in `% Forrás:` comments.
 
 ---
 

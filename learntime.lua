@@ -88,9 +88,10 @@ local function parse_input_list(filename)
     return paths
 end
 
+local theo_inputs = parse_input_list("content/theory.tex")
 local tracks = {
     prac = scan_files(parse_input_list("content.tex")),
-    theo = scan_files({ "content/theory.tex" }),
+    theo = scan_files(#theo_inputs > 0 and theo_inputs or { "content/theory.tex" }),
 }
 
 function M.total(track)

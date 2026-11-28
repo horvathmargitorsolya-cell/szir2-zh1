@@ -9,12 +9,23 @@
 \usepackage{amsmath}
 \usepackage{amssymb}
 \usepackage{mathtools}
-\usepackage{siunitx}
+\IfFileExists{siunitx.sty}{\usepackage{siunitx}}{}
 \usepackage{tabularx}
 \usepackage{booktabs}
 \usepackage{multicol}
 \usepackage{footnote}
-\usepackage{fontspec}
+\IfFileExists{luaotfload.sty}{%
+    \usepackage{fontspec}%
+}{%
+    \usepackage[T1]{fontenc}%
+    \usepackage{lmodern}%
+    \AtBeginDocument{%
+        \catcode"0151=\active \begingroup\lccode`\~="0151\lowercase{\endgroup\def ~}{\H{o}}%
+        \catcode"0171=\active \begingroup\lccode`\~="0171\lowercase{\endgroup\def ~}{\H{u}}%
+        \catcode"0150=\active \begingroup\lccode`\~="0150\lowercase{\endgroup\def ~}{\H{O}}%
+        \catcode"0170=\active \begingroup\lccode`\~="0170\lowercase{\endgroup\def ~}{\H{U}}%
+    }%
+}
 \usepackage{fancyhdr}
 \usepackage{enumitem}
 \usepackage{xcolor}

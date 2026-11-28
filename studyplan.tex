@@ -11,88 +11,87 @@
 \newcommand{\pillheavy}{\planpill{orange!14}{orange!70!black}{Erős}}
 
 \vspace*{-12pt}
-\noindent{\Large\bfseries Tanulási ütemterv}{\small\color{black!55}\;\;1 hét $\pm$ 2 nap}\hfill{\small\color{solcolor}\bfseries Összesen: \planalltotaltext}~{\scriptsize\color{black!55}(\planpractotaltext{} + \plantheototaltext)}%
-\par\vspace{4pt}\noindent{\color{solcolor!25}\rule{\textwidth}{0.8pt}}\par\vspace{9pt}
+\noindent{\Large\bfseries Tanulási ütemterv}{\small\color{black!55}\;\;1 hét $\pm$ 2 nap}\hfill{\small\color{solcolor}\bfseries Összesen: \planalltotaltext}~{\scriptsize\color{black!55}(Elmélet + szóbeli felkészülés)}%
+\par\vspace{4pt}\noindent{\color{solcolor!25}\rule{\textwidth}{0.8pt}}\par\vspace{8pt}
 
-% 1. Zona: 3 tempokartya (5 / 7 / 9 nap -- gyakorlat + elmelet egyutt)
+% 1. Zona: 3 tempokartya (5 / 7 / 9 nap)
 \noindent%
-\tikz[baseline=(K1.north)]\node[fill=black!3, draw=black!14, rounded corners=4pt, inner xsep=8pt, inner ysep=6pt, text width=\dimexpr 0.318\textwidth - 16pt\relax, minimum height=1.50cm, align=center] (K1) {%
-    {\scriptsize\color{black!60}\bfseries 5 NAP $\cdot$ INTENZÍV}\\[3pt]
+\tikz[baseline=(K1.north)]\node[fill=black!3, draw=black!14, rounded corners=4pt, inner xsep=8pt, inner ysep=5.5pt, text width=\dimexpr 0.318\textwidth - 16pt\relax, minimum height=1.42cm, align=center] (K1) {%
+    {\scriptsize\color{black!60}\bfseries 5 NAP $\cdot$ INTENZÍV}\\[2pt]
     {\large\bfseries \planalldailyavg{5}}{\scriptsize\color{black!60} / nap}\\[2pt]
     {\scriptsize\color{black!55} 0 puffer nap}%
 };%
 \hfill%
-\tikz[baseline=(K2.north)]\node[fill=solcolor!6, draw=solcolor!45, line width=0.8pt, rounded corners=4pt, inner xsep=8pt, inner ysep=6pt, text width=\dimexpr 0.318\textwidth - 16pt\relax, minimum height=1.50cm, align=center] (K2) {%
-    {\scriptsize\color{solcolor}\bfseries 7 NAP $\cdot$ AJÁNLOTT}\\[3pt]
+\tikz[baseline=(K2.north)]\node[fill=solcolor!6, draw=solcolor!45, line width=0.8pt, rounded corners=4pt, inner xsep=8pt, inner ysep=5.5pt, text width=\dimexpr 0.318\textwidth - 16pt\relax, minimum height=1.42cm, align=center] (K2) {%
+    {\scriptsize\color{solcolor}\bfseries 7 NAP $\cdot$ AJÁNLOTT}\\[2pt]
     {\large\bfseries\color{solcolor} \planalldailyavg{7}}{\scriptsize\color{solcolor!75} / nap}\\[2pt]
     {\scriptsize\color{black!60} 1 puffer $\cdot$ 6 aktív nap}%
 };%
 \hfill%
-\tikz[baseline=(K3.north)]\node[fill=black!3, draw=black!14, rounded corners=4pt, inner xsep=8pt, inner ysep=6pt, text width=\dimexpr 0.318\textwidth - 16pt\relax, minimum height=1.50cm, align=center] (K3) {%
-    {\scriptsize\color{black!60}\bfseries 9 NAP $\cdot$ KÉNYELMES}\\[3pt]
+\tikz[baseline=(K3.north)]\node[fill=black!3, draw=black!14, rounded corners=4pt, inner xsep=8pt, inner ysep=5.5pt, text width=\dimexpr 0.318\textwidth - 16pt\relax, minimum height=1.42cm, align=center] (K3) {%
+    {\scriptsize\color{black!60}\bfseries 9 NAP $\cdot$ KÉNYELMES}\\[2pt]
     {\large\bfseries \planalldailyavg{9}}{\scriptsize\color{black!60} / nap}\\[2pt]
     {\scriptsize\color{black!55} 1--2 puffer $\cdot$ kényelmes}%
 };%
-\par\vspace{10pt}
+\par\vspace{9pt}
 
-% 2. Zona: Modulok es haladaskoveto (Gyakorlat + Elmelet)
-% Bővítéskor tartsd szinkronban a fejezetszámokat a content/*.tex és content/theory.tex fájlokkal,
-% a \planexrangetime{prac|theo}{fejezet}{első}{utolsó} sávokkal együtt.
-\noindent{\small\bfseries\color{solcolor} Modulok és haladáskövető}\hfill{\footnotesize\color{black!55} Haladj a gyakorlattal párhuzamosan az elmélettel}\par\vspace{3pt}
+% 2. Zona: Elmeleti modulok es haladaskoveto (E1-E8)
+\noindent{\small\bfseries\color{solcolor} Témakörök és haladáskövető}\hfill{\footnotesize\color{black!55} \texttt{main-theory.pdf} (jegyzet) $\cdot$ \texttt{main-theory-blank.pdf} (önellenőrzés)}\par\vspace{3pt}
 
 \noindent{\footnotesize\begin{tabularx}{\textwidth}{@{}c l r c X@{}}
 \toprule
  & \textbf{Fejezet} & \textbf{Idő} & \textbf{Szint} & \textbf{Rövid adag (ha kevés az időd)} \\
 \midrule
-\multicolumn{2}{@{}l}{\footnotesize\bfseries\color{solcolor} Gyakorlat} & {\footnotesize\bfseries\color{black!65}\planpractotaltext} & & \leavevmode{\footnotesize\color{black!55}\texttt{main-\{list,blank,solution\}.pdf}} \\
-$\square$ & 1. Mátrixműveletek és sajátértékek & \plansectime{prac}{1} & \pillnorm & 1.1 (\planexrangetime{prac}{1}{1}{1}) $\cdot$ 1.2 (\planexrangetime{prac}{1}{2}{2}) \\
-$\square$ & 2. Alapvető differenciálegyenletek & \plansectime{prac}{2} & \pilllight & 2.1 (\planexrangetime{prac}{2}{1}{1}) \\
+$\square$ & E1. KIR fogalma, felépítése és életciklus & \plansectime{theo}{1} & \pilllight & E1.1--1.3 (\planexrangetime{theo}{1}{1}{3}) $\cdot$ E1.4--1.5 (\planexrangetime{theo}{1}{4}{5}) \\
+$\square$ & E2. Üzleti problémák és igények feltárása & \plansectime{theo}{2} & \pillnorm & E2.1--2.3 (\planexrangetime{theo}{2}{1}{3}) $\cdot$ E2.4--2.6 (\planexrangetime{theo}{2}{4}{6}) \\
+$\square$ & E3. Az üzleti igényspecifikáció (ÜIS) & \plansectime{theo}{3} & \pillnorm & E3.1--3.2 (\planexrangetime{theo}{3}{1}{2}) $\cdot$ E3.3--3.4 (\planexrangetime{theo}{3}{3}{4}) \\
+$\square$ & E4. Kórházi Információs Rendszerek követelményei & \plansectime{theo}{4} & \pillheavy & E4.1--4.3 (\planexrangetime{theo}{4}{1}{3}) $\cdot$ E4.4--4.5 (\planexrangetime{theo}{4}{4}{5}) \\
+$\square$ & E5. A követelményspecifikáció (KS) & \plansectime{theo}{5} & \pillnorm & E5.1--5.3 (\planexrangetime{theo}{5}{1}{3}) $\cdot$ E5.4--5.6 (\planexrangetime{theo}{5}{4}{6}) \\
+$\square$ & E6. A funkcionális specifikáció (FS) & \plansectime{theo}{6} & \pillheavy & E6.1--6.3 (\planexrangetime{theo}{6}{1}{3}) $\cdot$ E6.4--6.6 (\planexrangetime{theo}{6}{4}{6}) \\
+$\square$ & E7. Megrendeléstől a bevezetésig & \plansectime{theo}{7} & \pillheavy & E7.1--7.3 (\planexrangetime{theo}{7}{1}{3}) $\cdot$ E7.4--7.6 (\planexrangetime{theo}{7}{4}{6}) \\
+$\square$ & E8. Összefoglaló, szóbeli vázlat és fogalomtár & \plansectime{theo}{8} & \pilllight & Összehasonlító táblák + 20--30 p.\ szóbeli átmondás \\
 \midrule
-\multicolumn{2}{@{}l}{\footnotesize\bfseries\color{solcolor} Elmélet} & {\footnotesize\bfseries\color{black!65}\plantheototaltext} & & \leavevmode{\footnotesize\color{black!55}\texttt{main-theory.pdf} (1--2.\ fejezet, E1--E2)} \\
-$\square$ & E1. Alapfogalmak és definíciók & \plansectime{theo}{1} & \pillnorm & E1.1 (\planexrangetime{theo}{1}{1}{1}) $\cdot$ E1.2 (\planexrangetime{theo}{1}{2}{2}) \\
-$\square$ & E2. Képlet- és módszer-összefoglaló & \plansectime{theo}{2} & \pilllight & Gyors átismétlés, összehasonlító tábla \\
-\midrule
- & \textbf{Összesen} & \textbf{\planalltotaltext} & & \leavevmode{\footnotesize\color{black!60} Gyak.\ \planpractotaltext{} + Elm.\ \plantheototaltext} \\
+ & \textbf{Összesen} & \textbf{\planalltotaltext} & & \leavevmode{\footnotesize\color{black!60} 7 előadás teljes anyaga + szóbeli összefoglaló} \\
 \bottomrule
 \end{tabularx}}
-\par\vspace{10pt}
+\par\vspace{8pt}
 
 % 3. Zona: 4 mini-kartya egyenetlen napokra
 \noindent{\small\bfseries\color{solcolor} Ha egyenetlenek a napjaid}\par\vspace{3pt}
 \noindent%
-\tikz[baseline=(D1.north)]\node[fill=black!3, draw=black!18, rounded corners=4pt, inner xsep=6pt, inner ysep=5pt, text width=\dimexpr 0.239\textwidth - 12pt\relax, minimum height=1.42cm, align=left] (D1) {%
+\tikz[baseline=(D1.north)]\node[fill=black!3, draw=black!18, rounded corners=4pt, inner xsep=6pt, inner ysep=5pt, text width=\dimexpr 0.239\textwidth - 12pt\relax, minimum height=1.38cm, align=left] (D1) {%
     {\footnotesize\bfseries 0 perc} {\scriptsize\color{black!55}(puffer)}\\[2pt]
     {\scriptsize Használj puffer napot. Másnap csak folytasd.}%
 };%
 \hfill%
-\tikz[baseline=(D2.north)]\node[fill=green!5, draw=green!35!black!40, rounded corners=4pt, inner xsep=6pt, inner ysep=5pt, text width=\dimexpr 0.239\textwidth - 12pt\relax, minimum height=1.42cm, align=left] (D2) {%
-    {\footnotesize\bfseries\color{green!45!black} 15--35 perc} {\scriptsize\color{black!55}(fáradt)}\\[2pt]
-    {\scriptsize 1 könnyű blokk (\texttt{1.2}, \texttt{2.1}, \texttt{E2.}) vagy fél elmélet.}%
+\tikz[baseline=(D2.north)]\node[fill=green!5, draw=green!35!black!40, rounded corners=4pt, inner xsep=6pt, inner ysep=5pt, text width=\dimexpr 0.239\textwidth - 12pt\relax, minimum height=1.38cm, align=left] (D2) {%
+    {\footnotesize\bfseries\color{green!45!black} 20--35 perc} {\scriptsize\color{black!55}(fáradt)}\\[2pt]
+    {\scriptsize Fél fejezet (pl.\ \texttt{E1.1--1.3}) vagy \texttt{E8.} ismétlés.}%
 };%
 \hfill%
-\tikz[baseline=(D3.north)]\node[fill=solcolor!5, draw=solcolor!35, rounded corners=4pt, inner xsep=6pt, inner ysep=5pt, text width=\dimexpr 0.239\textwidth - 12pt\relax, minimum height=1.42cm, align=left] (D3) {%
-    {\footnotesize\bfseries\color{solcolor} 45--75 perc} {\scriptsize\color{black!55}(normál)}\\[2pt]
-    {\scriptsize 1 teljes fejezet (\texttt{1.} vagy \texttt{2.}) + elméleti modul (\texttt{E1.}).}%
+\tikz[baseline=(D3.north)]\node[fill=solcolor!5, draw=solcolor!35, rounded corners=4pt, inner xsep=6pt, inner ysep=5pt, text width=\dimexpr 0.239\textwidth - 12pt\relax, minimum height=1.38cm, align=left] (D3) {%
+    {\footnotesize\bfseries\color{solcolor} 45--65 perc} {\scriptsize\color{black!55}(normál)}\\[2pt]
+    {\scriptsize 1 teljes fejezet + 10 perc szóbeli felidézés.}%
 };%
 \hfill%
-\tikz[baseline=(D4.north)]\node[fill=orange!6, draw=orange!55!black!40, rounded corners=4pt, inner xsep=6pt, inner ysep=5pt, text width=\dimexpr 0.239\textwidth - 12pt\relax, minimum height=1.42cm, align=left] (D4) {%
-    {\footnotesize\bfseries\color{orange!65!black} 90+ perc} {\scriptsize\color{black!55}(erős)}\\[2pt]
-    {\scriptsize Gyakorlat + elmélet együtt (pl.\ \texttt{1.+2.+E1.}).}%
+\tikz[baseline=(D4.north)]\node[fill=orange!6, draw=orange!55!black!40, rounded corners=4pt, inner xsep=6pt, inner ysep=5pt, text width=\dimexpr 0.239\textwidth - 12pt\relax, minimum height=1.38cm, align=left] (D4) {%
+    {\footnotesize\bfseries\color{orange!65!black} 85+ perc} {\scriptsize\color{black!55}(erős)}\\[2pt]
+    {\scriptsize 1,5--2 fejezet (pl.\ \texttt{E2.+E3.} vagy \texttt{E4.+E5.}).}%
 };%
-\par\vspace{10pt}
+\par\vspace{8pt}
 
 % 4. Zona: Rugalmas mintabeosztas (5 / 7 / 9 nap)
-\noindent{\small\bfseries\color{solcolor} Rugalmas mintabeosztás}\hfill{\footnotesize\color{black!55} Sorrend: $1 \to 2$ $\cdot$ Elmélet: $\text{E1} \to \text{E2}$}\par\vspace{3pt}
+\noindent{\small\bfseries\color{solcolor} Rugalmas mintabeosztás}\hfill{\footnotesize\color{black!55} Sorrend: $\text{E1} \to \text{E2} \to \text{E3} \to \text{E4} \to \text{E5} \to \text{E6} \to \text{E7} \to \text{E8}$}\par\vspace{3pt}
 
-\renewcommand{\arraystretch}{1.22}
+\renewcommand{\arraystretch}{1.20}
 \noindent{\footnotesize\begin{tabularx}{\textwidth}{@{}l X@{}}
 \toprule
-\textbf{5 nap} & \textbf{N1} E1.1--1.2 $\cdot$ \textbf{N2} 1.1 $\cdot$ \textbf{N3} 1.2 $\cdot$ \textbf{N4} 2.1 $\cdot$ \textbf{N5} E2. \\
-\textbf{7 nap} & \textbf{N1} E1.1 $\cdot$ \textbf{N2} E1.2 $\cdot$ \textbf{N3} 1.1 $\cdot$ \textbf{N4} \textit{\color{black!55}Puffer} $\cdot$ \textbf{N5} 1.2 $\cdot$ \textbf{N6} 2.1 $\cdot$ \textbf{N7} E2. \\
-\textbf{9 nap} & \textbf{N1} E1.1 $\cdot$ \textbf{N2} E1.2 $\cdot$ \textbf{N3} 1.1 (a.) $\cdot$ \textbf{N4} \textit{\color{black!55}Puffer} $\cdot$ \textbf{N5} 1.1 (b.) $\cdot$ \textbf{N6} 1.2 $\cdot$ \textbf{N7} 2.1 $\cdot$ \textbf{N8} \textit{\color{black!55}Puffer} $\cdot$ \textbf{N9} E2. \\
+\textbf{5 nap} & \textbf{N1} E1+E2.1--3 $\cdot$ \textbf{N2} E2.4--6+E3 $\cdot$ \textbf{N3} E4+E5.1--3 $\cdot$ \textbf{N4} E5.4--6+E6 $\cdot$ \textbf{N5} E7+E8 \\
+\textbf{7 nap} & \textbf{N1} E1+E2.1--3 $\cdot$ \textbf{N2} E2.4--6+E3 $\cdot$ \textbf{N3} E4 $\cdot$ \textbf{N4} \textit{\color{black!55}Puffer} $\cdot$ \textbf{N5} E5+E6.1--2 $\cdot$ \textbf{N6} E6.3--6+E7.1--2 $\cdot$ \textbf{N7} E7.3--6+E8 \\
+\textbf{9 nap} & \textbf{N1} E1 $\cdot$ \textbf{N2} E2 $\cdot$ \textbf{N3} E3 $\cdot$ \textbf{N4} \textit{\color{black!55}Puffer} $\cdot$ \textbf{N5} E4 $\cdot$ \textbf{N6} E5 $\cdot$ \textbf{N7} E6 $\cdot$ \textbf{N8} E7 $\cdot$ \textbf{N9} E8 + szóbeli próba \\
 \bottomrule
 \end{tabularx}}
-\par\vspace{5pt}
-\noindent{\scriptsize\color{black!55} Tipp: gyakorolj a \texttt{main-blank.pdf} (1/oldal) v.\ \texttt{main-list.pdf} fájlból; ellenőrzés: \texttt{main-solution.pdf}; elmélet: \texttt{main-theory.pdf}.}
+\par\vspace{4pt}
+\noindent{\scriptsize\color{black!55} Tipp: tanulj a \texttt{main-theory.pdf}-ből, majd teszteld magad a \texttt{main-theory-blank.pdf} segítségével; végül mondd fel hangosan az \texttt{E8.} 20--30 perces vázlatát.}
 
 \endgroup
