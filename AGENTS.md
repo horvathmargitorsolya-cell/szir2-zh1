@@ -60,6 +60,7 @@ Not every exam needs all four PDFs (e.g., pure calculation exams, pure theory/or
   - `[x]` `main-theory.pdf` (`main-theory.tex`) — full theory study guide (`\showsolutionstrue`)
   - `[x]` `main-theory-blank.pdf` (`main-theory-blank.tex`) — self-test question sheet (`\showsolutionsfalse`)
   - `[x]` `studyplan.tex` — 1-page theory-only study plan included in both `main-theory.tex` and `main-theory-blank.tex`
+  - `[x]` `flashcards/index.html` — interactive offline HTML flashcard deck (atomic breakdown of `1.1`–`7.6` + Section 8 pairs & glossary)
 - **Course metadata** (`data/project.tex`):
   - `\subject`: `Szakellátási Informatikai Rendszerek II.`
   - `\coursecode`: *(empty — omitted cleanly in `title.tex`)*

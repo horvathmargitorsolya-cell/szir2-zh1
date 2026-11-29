@@ -26,6 +26,10 @@ Segédfájlok törlése:
 rm -f *.aux *.log *.toc *.out *.fls *.fdb_latexmk
 ```
 
+## Interaktív flashcardok
+
+A [flashcards/index.html](flashcards/index.html) önálló, internetkapcsolat nélkül megnyitható HTML flashcard-alkalmazás az 1–7. előadás atomi kérdéseivel (`1.1a`–`7.6c`) és a 8. fejezet fogalompárjaival, valamint rövidítéseivel (`8.1a`–`8.2s`), fejezetszűrővel, keresővel, kártya/lista nézettel és `localStorage` haladáskövetéssel.
+
 ## Mappaszerkezet
 
 - `data/project.tex` — Tárgyadatok (`\subject`, `\coursecode`, `\examtitle`).
