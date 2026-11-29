@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SZIR II. — 1. ZH Flashcardok</title>
+<style>
+  :root {
+    --primary: #0B3D91;
+    --primary-light: #e8effa;
+    --primary-hover: #082d6e;
+    --bg: #f5f7fb;
+    --card-bg: #ffffff;
+    --text: #1a202c;
+    --muted: #5a6577;
+    --border: #dce3ef;
+    --ok: #1b7a46;
+    --ok-bg: #e6f5ec;
+    --warn: #b85d00;
+    --warn-bg: #fff2e2;
+    --shadow: 0 8px 24px rgba(11, 61, 145, 0.08);
+    --code-bg: #eef2f8;
+  }
+  body.dark {
+    --primary: #5b93f5;
+    --primary-light: #1a2842;
+    --primary-hover: #7aa8f8;
+    --bg: #0f141e;
+    --card-bg: #18202e;
+    --text: #e6ebf5;
+    --muted: #9aa7bd;
+    --border: #2a3548;
+    --ok: #4ad287;
+    --ok-bg: #133121;
+    --warn: #f5a642;
+    --warn-bg: #332411;
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    --code-bg: #232e42;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    transition: background 0.2s, color 0.2s;
+  }
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 20px 16px 48px;
+  }
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .title-block h1 {
+    margin: 0;
+    font-size: 1.45rem;
+    color: var(--primary);
+  }
+  .title-block p {
+    margin: 2px 0 0;
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+  .top-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  button {
+    font: inherit;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: var(--card-bg);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 7px 12px;
+    font-size: 0.88rem;
+    transition: all 0.15s ease;
+  }
+  button:hover { border-color: var(--primary); }
+  button.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  button.primary {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  button.primary:hover { background: var(--primary-hover); }
+  button.btn-ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok); font-weight: 600; }
+  button.btn-warn { background: var(--warn-bg); color: var(--warn); border-color: var(--warn); font-weight: 600; }
+
+  .progress-wrap {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+  }
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    margin-bottom: 6px;
+    color: var(--muted);
+  }
+  .progress-meta strong { color: var(--text); }
+  .progress-bar {
+    height: 8px;
+    background: var(--border);
+    border-radius: 999px;
+    overflow: hidden;
+    display: flex;
+  }
+  .prog-ok { background: var(--ok); transition: width 0.25s; }
+  .prog-warn { background: var(--warn); transition: width 0.25s; }
+
+  .controls {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .pill {
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+  }
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .search-input {
+    flex: 1 1 220px;
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--card-bg);
+    color: var(--text);
+    font: inherit;
+    font-size: 0.9rem;
+  }
+  .search-input:focus {
+    outline: 2px solid var(--primary);
+    border-color: transparent;
+  }
+
+  /* Card Flip Stage */
+  .stage {
+    perspective: 1200px;
+    margin-bottom: 14px;
+  }
+  .card-container {
+    position: relative;
+    width: 100%;
+    min-height: 360px;
+    transform-style: preserve-3d;
+    transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+    cursor: pointer;
+  }
+  .card-container.flipped {
+    transform: rotateY(180deg);
+  }
+  .face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    padding: 22px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow-y: auto;
+  }
+  .face.back {
+    transform: rotateY(180deg);
+    border-top: 4px solid var(--primary);
+  }
+  .card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-weight: 600;
+    background: var(--primary-light);
+    color: var(--primary);
+    font-size: 0.8rem;
+  }
+  .status-tag {
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    font-weight: 600;
+  }
+  .status-ok { background: var(--ok-bg); color: var(--ok); }
+  .status-warn { background: var(--warn-bg); color: var(--warn); }
+
+  .question-body {
+    font-size: 1.18rem;
+    font-weight: 600;
+    margin: auto 0;
+    padding: 12px 0;
+  }
+  .answer-body {
+    font-size: 0.96rem;
+    margin: auto 0;
+    padding: 6px 0;
+  }
+  .answer-body ul, .answer-body ol {
+    margin: 6px 0;
+    padding-left: 20px;
+  }
+  .answer-body li { margin-bottom: 4px; }
+  .answer-body code {
+    background: var(--code-bg);
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-size: 0.88em;
+  }
+  .card-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border);
+  }
+
+  .deck-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .nav-group { display: flex; gap: 8px; align-items: center; }
+  .shortcuts {
+    margin-top: 14px;
+    font-size: 0.78rem;
+    color: var(--muted);
+    text-align: center;
+  }
+  kbd {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1px 5px;
+    font-size: 0.76rem;
+  }
+
+  /* List Mode */
+  .list-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .list-item {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .list-item summary {
+    cursor: pointer;
+    font-weight: 600;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .list-item summary::-webkit-details-marker { display: none; }
+  .list-ans {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border);
+    font-size: 0.94rem;
+  }
+  .list-ans ul, .list-ans ol { margin: 6px 0; padding-left: 20px; }
+  .list-ans code { background: var(--code-bg); padding: 1px 5px; border-radius: 4px; font-size: 0.88em; }
+  .empty-state {
+    text-align: center;
+    padding: 48px 16px;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="title-block">
+      <h1>SZIR II. — 1. ZH Flashcardok</h1>
+      <p>Szakellátási Informatikai Rendszerek II. (1–7. előadás + összefoglaló fogalomtár)</p>
+    </div>
+    <div class="top-actions">
+      <button id="modeBtn" title="Váltás kártya és lista nézet között">Lista mód</button>
+      <button id="shuffleBtn" title="Kártyák megkeverése (S)">Keverés</button>
+      <button id="themeBtn" title="Világos / sötét téma">Sötét mód</button>
+      <button id="resetBtn" title="Haladás törlése (R)">Nullázás</button>
+    </div>
+  </header>
+
+  <div class="progress-wrap">
+    <div class="progress-meta">
+      <span>Haladás: <strong id="progText">0 / 0 tudom</strong></span>
+      <span id="filterCount">0 kártya látható</span>
+    </div>
+    <div class="progress-bar">
+      <div class="prog-ok" id="progOk" style="width:0%"></div>
+      <div class="prog-warn" id="progWarn" style="width:0%"></div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <div class="pill-row" id="chapterPills"></div>
+    <div class="filter-bar">
+      <input type="search" id="searchInput" class="search-input" placeholder="Keresés kérdésben, válaszban vagy azonosítóban (pl. 2.1, CRUD, UAT)...">
+      <div class="pill-row" id="statusPills">
+        <button class="pill active" data-status="all">Mind</button>
+        <button class="pill" data-status="unseen">Nincs jelölve</button>
+        <button class="pill" data-status="warn">Még gyakorlom</button>
+        <button class="pill" data-status="ok">Tudom</button>
+      </div>
+    </div>
+  </div>
+
+  <main id="mainArea"></main>
+
+  <div class="shortcuts" id="shortcutHint">
+    Billentyűk: <kbd>Space</kbd> / <kbd>Enter</kbd> Fordítás &middot;
+    <kbd>&larr;</kbd> / <kbd>&rarr;</kbd> Előző / Következő &middot;
+    <kbd>1</kbd> Még gyakorlom &middot;
+    <kbd>2</kbd> Tudom &middot;
+    <kbd>S</kbd> Keverés
+  </div>
+</div>
+
+<script>
+const SECTIONS = [
+  { id: "all", label: "Összes" },
+  { id: 1, label: "1. KIR alapok" },
+  { id: 2, label: "2. Problémák & igények" },
+  { id: 3, label: "3. ÜIS" },
+  { id: 4, label: "4. KIR követelmények" },
+  { id: 5, label: "5. KS" },
+  { id: 6, label: "6. FS" },
+  { id: 7, label: "7. Bevezetés" },
+  { id: 8, label: "8. Párok & fogalmak" }
+];
+
+const CARDS = [
+  // === 1. FEJEZET ===
+  {
+    id: "1.1a", section: 1, sectionTitle: "A KIR fogalma, felépítése és a fejlesztési életciklus",
+    sourceRef: "1. ea. / 4. dia",
+    question: "Mi a Kórházi Információs Rendszer (KIR) fogalma?",
+    answer: "Átfogó, integrált információs rendszer, amely a kórházi működés teljes folyamatrendszerét támogatja a minél jobb beteggondozás és az elektronikus adminisztráció érdekében. Működését a részrendszerek és a közöttük zajló adatkapcsolatok együtt határozzák meg."
+  },
+  {
+    id: "1.1b", section: 1, sectionTitle: "A KIR fogalma, felépítése és a fejlesztési életciklus",
+    sourceRef: "1. ea. / 4. dia",
+    question: "Melyik az öt fő feladat, amelyet a KIR ellát az intézményben?",
+    answer: "<ul><li>A <strong>betegellátási munkafolyamatok</strong> támogatása;</li><li>a betegadatok <strong>jogosultság szerinti hozzáférhetőségének</strong> biztosítása;</li><li>az <strong>elektronikus dokumentáció</strong> kezelése;</li><li>a <strong>finanszírozási és vezetői adatszolgáltatás</strong> támogatása;</li><li>az intézményi részrendszerek közötti <strong>adatcsere</strong> biztosítása.</li></ul>"
+  },
+  {
+    id: "1.2a", section: 1, sectionTitle: "A KIR fogalma, felépítése és a fejlesztési életciklus",
+    sourceRef: "1. ea. / 5. dia",
+    question: "Mi a szerepe a KIR betegellátási és diagnosztikai moduljainak (HIS, CIS, EHR, RIS, LIS, PACS)?",
+    answer: "<ul><li><strong>HIS:</strong> Kórházi információs rendszer — az intézményi működést átfogó központi rendszer.</li><li><strong>CIS:</strong> Klinikai információs rendszer — betegellátási folyamatok és szakmai dokumentáció.</li><li><strong>EHR:</strong> Elektronikus egészségügyi dokumentáció — klinikai és diagnosztikai területeket összekötő réteg.</li><li><strong>RIS:</strong> Radiológiai információs rendszer — képalkotó diagnosztikai munkafolyamatok.</li><li><strong>LIS:</strong> Laboratóriumi információs rendszer — laboratóriumi szakterületek támogatása.</li><li><strong>PACS:</strong> Képarchiváló és kommunikációs rendszer — orvosi képek tárolása és elérése.</li></ul>"
+  },
+  {
+    id: "1.2b", section: 1, sectionTitle: "A KIR fogalma, felépítése és a fejlesztési életciklus",
+    sourceRef: "1. ea. / 5. dia",
+    question: "Mi a szerepe a KIR gazdasági, támogató és integrációs moduljainak (ERP, HR/IDM, Middleware/ESB)?",
+    answer: "<ul><li><strong>ERP:</strong> Gazdasági rendszer — pénzügy, számvitel, kontrolling, készletgazdálkodás.</li><li><strong>HR / IDM:</strong> Humánerőforrás- és identitáskezelés — munkaügy, munkatársak és jogosultságok kezelése.</li><li><strong>Middleware / ESB:</strong> Integrációs réteg — a különböző részrendszerek közötti üzenet- és adatcsere támogatása.</li></ul>"
+  },
+  {
+    id: "1.3a", section: 1, sectionTitle: "A KIR fogalma, felépítése és a fejlesztési életciklus",
+    sourceRef: "1. ea. / 7. dia",
+    question: "Milyen tipikus indokok válthatnak ki KIR-változtatást?",
+    answer: "<ul><li>Hiányzó funkciók vagy nem támogatott szakmai folyamatok;</li><li>adminisztrációs terhek (párhuzamos adatbevitel, kézi munka);</li><li>adatkezelési problémák (hibás vagy nehezen elérhető adatok);</li><li>új intézményi vagy szabályozási igények;</li><li>szervezeti változások, technológiai elavulás vagy biztonsági gondok.</li></ul>"
+  },
+  {
+    id: "1.3b", section: 1, sectionTitle: "A KIR fogalma, felépítése és a fejlesztési életciklus",
+    sourceRef: "1. ea. / 7. dia",
+    question: "Melyik 6 beavatkozási forma közül választhat az intézmény KIR-változtatáskor (növekvő mélységben)?",
+    answer: "<ol><li><strong>Munkafolyamat-módosítás:</strong> szervezési változtatás (pl. jóváhagyási rend tisztázása).</li><li><strong>Paraméterezés:</strong> meglévő rendszerben jogosultság, sablon, törzsadat beállítása.</li><li><strong>Funkciófejlesztés:</strong> új dokumentációs vagy működési funkció kialakítása.</li><li><strong>Integráció:</strong> rendszerek közötti adatátadás (pl. kérés és eredmény átadása).</li><li><strong>Modul- vagy részrendszercsere:</strong> pl. diagnosztikai rendszer kiváltása.</li><li><strong>Teljes KIR-csere:</strong> az intézményi alaprendszer leváltása.</li></ol>"
+  },
+  {
+    id: "1.4a", section: 1, sectionTitle: "A KIR fogalma, felépítése és a fejlesztési életciklus",
+    sourceRef: "1. ea. / 10. dia",
+    question: "Mi a megrendelői oldal szereplőinek (intézményvezetés, folyamatgazda, kulcsfelhasználók) feladata?",
+    answer: "<ul><li><strong>Intézményvezetés, megrendelő:</strong> meghatározza a célokat, biztosítja az erőforrásokat, dönt a prioritásokról és az elfogadásról.</li><li><strong>Szakmai folyamatgazda:</strong> képviseli a szakmai működést és az elvárt eredményt, egyezteti a szakmai követelményeket.</li><li><strong>Kulcsfelhasználók:</strong> bemutatják a napi munkafolyamatokat és kivételeket, véleményezik a megoldást, majd támogatják a tesztelést és az oktatást.</li></ul>"
+  },
+  {
+    id: "1.4b", section: 1, sectionTitle: "A KIR fogalma, felépítése és a fejlesztési életciklus",
+    sourceRef: "1. ea. / 10. dia",
+    question: "Mi az intézményi informatika, az elemző/tervező (BA) és a szállító felelőssége?",
+    answer: "<ul><li><strong>Intézményi informatika:</strong> vizsgálja a meglévő rendszerkörnyezetet, az integrációt, az információbiztonságot és az üzemeltethetőséget.</li><li><strong>Elemző és tervező (BA):</strong> rendszerezi az igényeket, dokumentálja a követelményeket, és kidolgozza a működési/műszaki terveket.</li><li><strong>Szállító, fejlesztő és bevezető:</strong> kialakítja és teszteli a megoldást, támogatja a bevezetést és a szerződés szerinti üzemeltetést.</li></ul>"
+  },
+  {
+    id: "1.5a", section: 1, sectionTitle: "A KIR fogalma, felépítése és a fejlesztési életciklus",
+    sourceRef: "1. ea. / 11. dia",
+    question: "Melyik 6 fő szerepe van a dokumentációnak egy KIR-projektben?",
+    answer: "<ol><li><strong>Közös értelmezés</strong> megteremtése;</li><li><strong>egyeztetett hatókör</strong> (mi van benne és mi marad ki);</li><li><strong>tervezési és beszerzési alap</strong> (ajánlatok összehasonlítása);</li><li><strong>ellenőrizhető teljesítés</strong> (elfogadási feltételek);</li><li><strong>követhető döntések és változások</strong>;</li><li><strong>átadható tudás</strong> (oktatás, üzemeltetés, továbbfejlesztés).</li></ol>"
+  },
+  {
+    id: "1.5b", section: 1, sectionTitle: "A KIR fogalma, felépítése és a fejlesztési életciklus",
+    sourceRef: "1., 3., 5., 6. ea.",
+    question: "Mi a 3 fő specifikáció (ÜIS, KS, FS) központi kérdése és ki az elsődleges felelőse?",
+    answer: "<ul><li><strong>Üzleti igényspecifikáció (ÜIS)</strong> — <em>Megrendelő:</em> Miért szükséges változtatni, és milyen működési eredményt várunk?</li><li><strong>Követelményspecifikáció (KS)</strong> — <em>Megrendelő:</em> Milyen ellenőrizhető elvárásoknak kell megfelelnie a megoldásnak?</li><li><strong>Funkcionális specifikáció (FS)</strong> — <em>Megoldásszállító:</em> Hogyan működjön részletesen a választott funkció?</li></ul>"
+  },
+  {
+    id: "1.5c", section: 1, sectionTitle: "A KIR fogalma, felépítése és a fejlesztési életciklus",
+    sourceRef: "1. ea. / 13. dia",
+    question: "Hogyan épül egymásra az ÜIS → KS → FS → Rendszerterv/Tesztelés az elektronikus vizsgálatkérés példáján?",
+    answer: "<ul><li><strong>ÜIS:</strong> Csökkenjen a hiánypótlásos vizsgálatkérések aránya.</li><li><strong>KS:</strong> Hiányzó vizsgálattípussal a rendszer ne továbbítsa a kérést.</li><li><strong>FS:</strong> Beküldéskor mezőellenőrzés, hibaüzenet és javítási lehetőség jelenjen meg.</li><li><strong>Rendszerterv &rarr; Tesztelés:</strong> Műszaki komponensek terve, majd üres mezővel végzett beküldési próba (nincs továbbítás).</li></ul>"
+  },
+
+  // === 2. FEJEZET ===
+  {
+    id: "2.1a", section: 2, sectionTitle: "Üzleti problémák, igények feltárása és üzleti megalapozás",
+    sourceRef: "2. ea. / 6. dia",
+    question: "Mi az üzleti probléma fogalma az egészségügyi informatikában?",
+    answer: "A jelenlegi és az elvárt működés közötti, az intézmény céljait hátrányosan érintő eltérés (idő, erőforrás, adatminőség vagy betegbiztonság terén), amely változtatást vagy beavatkozást indokol."
+  },
+  {
+    id: "2.1b", section: 2, sectionTitle: "Üzleti problémák, igények feltárása és üzleti megalapozás",
+    sourceRef: "2. ea. / 8. dia",
+    question: "Melyik 5 elemet kell tartalmaznia egy jól megfogalmazott problémaleírásnak?",
+    answer: "<ol><li>Mi a <strong>jelenség</strong>;</li><li><strong>hol</strong> jelentkezik;</li><li><strong>kik</strong> az érintettek;</li><li>milyen <strong>gyakori</strong> (lehetőleg adattal alátámasztva, pl. 200 kérésből 40 hiányos);</li><li>mi a <strong>következménye</strong> (ha nem változtatunk).</li></ol>"
+  },
+  {
+    id: "2.1c", section: 2, sectionTitle: "Üzleti problémák, igények feltárása és üzleti megalapozás",
+    sourceRef: "2. ea. / 9. dia",
+    question: "Hogyan különül el a tünet, a feltételezett ok, az igazolt ok és a következmény?",
+    answer: "<ul><li><strong>Tünet:</strong> észlelhető jel (pl. rendszeres telefonos visszakérdezés).</li><li><strong>Feltételezett ok:</strong> ellenőrizendő magyarázat (pl. osztályok eltérően értelmezik a kötelező mezőket).</li><li><strong>Igazolt ok:</strong> több forrással alátámasztott kiváltó ok (pl. eltérő sablonok és megfigyelt gyakorlat).</li><li><strong>Következmény:</strong> működési hatás (pl. megszakított munkavégzés, többlet-adminisztráció, késedelem).</li></ul>"
+  },
+  {
+    id: "2.2a", section: 2, sectionTitle: "Üzleti problémák, igények feltárása és üzleti megalapozás",
+    sourceRef: "2. ea. / 12., 14–15. dia",
+    question: "Mi az üzleti igény, és miért hiba már az igényben konkrét technológiát vagy modult előírni?",
+    answer: "Az <strong>üzleti igény</strong> az intézmény által kívánt működési változás és elvárt eredmény megfogalmazása. A túl korai technológiai előírás (pl. <em>„kell egy új modul”</em>) már megoldási javaslat: indokolatlanul leszűkíti az alternatívák összehasonlítását, miközben a mögöttes igényt még fel sem tártuk."
+  },
+  {
+    id: "2.2b", section: 2, sectionTitle: "Üzleti problémák, igények feltárása és üzleti megalapozás",
+    sourceRef: "2. ea. / 13. dia",
+    question: "Milyen fő forrásokból származhatnak az üzleti igények, és mit kell rögzíteni róluk?",
+    answer: "<strong>Források:</strong> vezetői/szakmai kezdeményezések, felhasználói és beteg-visszajelzések, hibajegyek/auditok/működési adatok, új folyamatok, illetve szakmai, finanszírozási, szabályozási vagy adatvédelmi változások.<br><strong>Rögzítendő:</strong> igényazonosító, forrás, kezdeményező, időpont, indoklás, érintett egységek, sürgősség és kapcsolódó dokumentumok."
+  },
+  {
+    id: "2.2c", section: 2, sectionTitle: "Üzleti problémák, igények feltárása és üzleti megalapozás",
+    sourceRef: "2. ea. / 14. dia",
+    question: "Hogyan különbözik a probléma → igény → követelmény → megoldás négy szintje (vizsgálatkérés példán)?",
+    answer: "<ul><li><strong>Probléma (mi nem jó?):</strong> hiányos kérések miatt rendszeres az utólagos egyeztetés.</li><li><strong>Igény (milyen javulást várunk?):</strong> kevesebb hiánypótlás és kisebb adminisztratív teher.</li><li><strong>Követelmény (mit teljesítsen a rendszer?):</strong> hiányzó vizsgálattípussal ne továbbítsa a kérést.</li><li><strong>Megoldás (hogyan valósítható meg?):</strong> kötelező mező és beküldés előtti ellenőrzés a felületen.</li></ul>"
+  },
+  {
+    id: "2.3a", section: 2, sectionTitle: "Üzleti problémák, igények feltárása és üzleti megalapozás",
+    sourceRef: "2. ea. / 16. dia",
+    question: "Kik az érintettek (stakeholderek) és ki a kulcsfelhasználó?",
+    answer: "<strong>Érintett:</strong> minden személy vagy szervezeti egység, amely részt vesz a folyamatban, befolyásolja a döntést vagy viseli a változás hatását (vezetés, informatika, diagnosztika, finanszírozás, adatvédelem, szállító, betegképviselet).<br><strong>Kulcsfelhasználó:</strong> a napi szakmai működést képviselő szakember, aki segíti a felmérést, feltárja a kivételeket, véleményezi a megoldást, majd támogatja a tesztelést és az oktatást."
+  },
+  {
+    id: "2.3b", section: 2, sectionTitle: "Üzleti problémák, igények feltárása és üzleti megalapozás",
+    sourceRef: "2. ea. / 17–18. dia",
+    question: "Milyen 3 szempont alapján tervezzük meg az érintettek bevonását?",
+    answer: "<ol><li><strong>Érdekeltség:</strong> mennyire fontos számára az eredmény?</li><li><strong>Érintettség:</strong> mennyire változik a napi munkája?</li><li><strong>Befolyás:</strong> mekkora hatása van a döntésre és erőforrásokra?</li></ol>Magas érdekeltség + magas befolyás (vezetés, IT) &rarr; szoros döntési egyeztetés; magas érintettség + kisebb befolyás (orvos, ápoló, diagnosztika) &rarr; aktív bevonás a felmérésbe és véleményezésbe."
+  },
+  {
+    id: "2.4a", section: 2, sectionTitle: "Üzleti problémák, igények feltárása és üzleti megalapozás",
+    sourceRef: "2. ea. / 19. dia",
+    question: "Melyik 4 alapvető felmérési módszer létezik, és mik a korlátaik?",
+    answer: "<ul><li><strong>Interjú:</strong> okok és kivételek feltárására jó, de az emlékezet és egyéni nézőpont torzíthat.</li><li><strong>Helyszíni megfigyelés:</strong> tényleges lépéseket és kerülőutakat mutat, de az időszakot körül kell határolni.</li><li><strong>Dokumentum- és adatelemzés:</strong> űrlapok, szabályzatok, hibajegyek; az adatminőséget ellenőrizni kell.</li><li><strong>Műhelymunka és kérdőív:</strong> egyeztetés vagy sok szereplő elérése; csoporthatás és kérdésforma torzíthat.</li></ul>"
+  },
+  {
+    id: "2.4b", section: 2, sectionTitle: "Üzleti problémák, igények feltárása és üzleti megalapozás",
+    sourceRef: "2. ea. / 19–20. dia",
+    question: "Mi a folyamatfelmérés két legfontosabb alapszabálya?",
+    answer: "<ul><li><strong>Trianguláció:</strong> több felmérési módszer összevetése ad megbízható képet.</li><li><strong>Tényleges működés vs. szabályzat:</strong> azt rögzítjük, ahogy ténylegesen dolgoznak (a szabályzat és a gyakorlat eltérése önálló eredmény), és a kivételeket is vizsgáljuk (visszavonás, hiánypótlás, rendszerkiesés).</li></ul>"
+  },
+  {
+    id: "2.5a", section: 2, sectionTitle: "Üzleti problémák, igények feltárása és üzleti megalapozás",
+    sourceRef: "2. ea. / 21–26. dia",
+    question: "Mi a különbség az AS-IS és a TO-BE modellezés között?",
+    answer: "<ul><li><strong>AS-IS (jelenlegi működés):</strong> a tényleges szereplőket, lépéseket, kézi munkát, várakozásokat, kerülőutakat és hibákat írja le.</li><li><strong>TO-BE (kívánt működés):</strong> a problémákból levezetett célfolyamat a módosuló lépésekkel, folyamatba épített ellenőrzésekkel és automatikus adatkapcsolattal.</li></ul>A két modellt <strong>azonos határokkal és részletezettséggel</strong> kell összehasonlítani."
+  },
+  {
+    id: "2.5b", section: 2, sectionTitle: "Üzleti problémák, igények feltárása és üzleti megalapozás",
+    sourceRef: "2. ea. / 27. dia",
+    question: "Mit rögzít a hatókör (scope), és hogyan kezeljük a külső rendszerkapcsolatokat?",
+    answer: "A hatókör megnevezi a bevont szervezeti egységeket (pl. 2 pilot osztály + 1 diagnosztikai egység), az érintett eseteket, a folyamatot, a rendszerkapcsolatokat és a <strong>kizárt elemeket</strong> (pl. készülékvezérlés, teljes KIR-csere). A szükséges külső kapcsolat akkor is <strong>függőség</strong>, ha más projekt valósítja meg."
+  },
+  {
+    id: "2.6a", section: 2, sectionTitle: "Üzleti problémák, igények feltárása és üzleti megalapozás",
+    sourceRef: "2. ea. / 28. dia",
+    question: "Mi a különbség az eredménytermék és az üzleti érték között?",
+    answer: "Az <strong>eredménytermék</strong> az elkészült technikai funkció (pl. új vizsgálatkérő felület); az <strong>üzleti érték</strong> az intézményi működésben elért mérhető javulás (pl. kevesebb hiányos kérés). A felszabaduló munkaidő kapacitást teremt, de nem jelent automatikusan pénzügyi megtakarítást."
+  },
+  {
+    id: "2.6b", section: 2, sectionTitle: "Üzleti problémák, igények feltárása és üzleti megalapozás",
+    sourceRef: "2. ea. / 29., 31. dia",
+    question: "Mit vizsgál a megvalósíthatósági tanulmány, és miből áll a teljes életciklusköltség (TCO)?",
+    answer: "<strong>Megvalósíthatóság:</strong> több alternatíva (változatlan működés, folyamatmódosítás, paraméterezés, fejlesztés, integráció, csere) összevetése szakmai, technológiai, pénzügyi, erőforrás-, ütemezési és üzemeltetési szempontból.<br><strong>TCO:</strong> egyszeri költségek (felmérés, beszerzés, fejlesztés, integráció, migráció, tesztelés, oktatás) + folyamatos költségek (licencek, támogatás, üzemeltetés, karbantartás) azonos időtávra vetítve."
+  },
+  {
+    id: "2.6c", section: 2, sectionTitle: "Üzleti problémák, igények feltárása és üzleti megalapozás",
+    sourceRef: "2. ea. / 32–33. dia",
+    question: "Mi a különbség a probléma és a kockázat között, és mit rendszerez a SWOT?",
+    answer: "A fennálló hiányosság <strong>probléma</strong>; a bizonytalan jövőbeli esemény <strong>kockázat</strong>, amelyhez hatást és kezelési tervet rendelünk (pl. elutasítás &rarr; kulcsfelhasználók + oktatás).<br><strong>SWOT:</strong> belső <strong>E</strong>rősségek és <strong>Gy</strong>engeségek, valamint külső <strong>L</strong>ehetőségek és <strong>V</strong>eszélyek."
+  },
+
+  // === 3. FEJEZET ===
+  {
+    id: "3.1a", section: 3, sectionTitle: "Az üzleti igényspecifikáció (ÜIS)",
+    sourceRef: "3. ea. / 6. dia",
+    question: "Mi az üzleti igényspecifikáció (ÜIS) célja és központi kérdése?",
+    answer: "Az intézményi probléma, a kívánt működési változás és az elvárt eredmény egyeztetett, megrendelői felelősségű dokumentuma. Központi kérdése: <em>miért szükséges a változás, és milyen intézményi eredményt várunk?</em>"
+  },
+  {
+    id: "3.1b", section: 3, sectionTitle: "Az üzleti igényspecifikáció (ÜIS)",
+    sourceRef: "3. ea. / 7. dia; 1. ea. / 16. dia",
+    question: "Melyik 12 fejezetből épül fel az ÜIS javasolt szerkezete?",
+    answer: "<ol><li>Üzleti probléma leírása</li><li>Üzleti igény leírása (+ igénynyilvántartás)</li><li>Fejlesztés célja</li><li>Érintettek és szerepkörök</li><li>Jelenlegi működés (AS-IS)</li><li>Problémák és következmények</li><li>Célállapot (TO-BE)</li><li>Ügyviteli folyamatok leírása</li><li>Ügyviteli folyamatábrák (BPMN 2.0)</li><li>Várható előnyök</li><li>Sikerkritériumok</li><li>Kockázatok és feltételezések</li></ol>"
+  },
+  {
+    id: "3.2a", section: 3, sectionTitle: "Az üzleti igényspecifikáció (ÜIS)",
+    sourceRef: "3. ea. / 18. dia",
+    question: "Melyik 5 kötelező elemet tartalmazza az ügyviteli folyamatok szöveges leírása?",
+    answer: "<ol><li>Cél és folyamatkorlátok (kezdő- és végpont);</li><li>szereplők és bemenetek;</li><li>tevékenységek és átadások (átvétel igazolása);</li><li>döntések és kivételek (hiány, hiba, kiesés);</li><li>kimenet és kapcsolódás.</li></ol>A szövegnek és az ábrának <strong>ugyanazokat a szereplőket és lépéseket</strong> kell mutatnia."
+  },
+  {
+    id: "3.2b", section: 3, sectionTitle: "Az üzleti igényspecifikáció (ÜIS)",
+    sourceRef: "3. ea. / 19. dia",
+    question: "Melyek a BPMN 2.0 fő jelölései és jelentésük?",
+    answer: "<ul><li><strong>Kör:</strong> kezdő- és végesemény (a végesemény körvonala vastag).</li><li><strong>Lekerekített téglalap:</strong> feladat (elvégzendő tevékenység).</li><li><strong>Rombusz:</strong> kapu (elágazás vagy összefutás).</li><li><strong>Résztvevő és sáv:</strong> önálló fél és feladatvégzők elkülönítése.</li><li><strong>Folytonos nyíl:</strong> sorrendi folyamat résztvevőn belül.</li><li><strong>Szaggatott nyíl:</strong> külön résztvevők közötti üzenetkapcsolat.</li></ul>"
+  },
+  {
+    id: "3.2c", section: 3, sectionTitle: "Az üzleti igényspecifikáció (ÜIS)",
+    sourceRef: "3. ea. / 20–21., 23. dia",
+    question: "Hogyan változik az elektronikus vizsgálatkérés folyamata az AS-IS és a TO-BE között?",
+    answer: "<ul><li><strong>AS-IS:</strong> papír kérés kitöltése &rarr; kézi átvétel, telefonos egyeztetés &rarr; lelet külön rendszerben &rarr; lelet kézi keresése és átemelése (utólagos hibaellenőrzés).</li><li><strong>TO-BE:</strong> elektronikus kérés + jóváhagyás &rarr; KIR előellenőrzés és továbbítás &rarr; státusz követhető &rarr; lelet automatikus kapcsolása a kéréshez (folyamatba épített ellenőrzés).</li></ul>"
+  },
+  {
+    id: "3.3", section: 3, sectionTitle: "Az üzleti igényspecifikáció (ÜIS)",
+    sourceRef: "3. ea. / 24–25. dia",
+    question: "Melyik 5 elemet rögzíti egy teljes, ellenőrizhető sikerkritérium (oktatási példával)?",
+    answer: "A mérőszám önmagában nem elég; 5 elem kell:<ol><li><strong>Mérőszám:</strong> hiányos kérések aránya (%).</li><li><strong>Kiinduló érték:</strong> 40/200 = 20%.</li><li><strong>Célérték és időpont:</strong> éles indulás utáni 4. héten &le; 5% (legfeljebb 10/200).</li><li><strong>Mérési feltételek:</strong> ugyanaz a 2 pilot osztály, azonos kéréskör és hiánydefiníció.</li><li><strong>Adatforrás és felelős:</strong> egyeztetett kérésnyilvántartás és kijelölt szakmai mérésfelelős.</li></ol>"
+  },
+  {
+    id: "3.4a", section: 3, sectionTitle: "Az üzleti igényspecifikáció (ÜIS)",
+    sourceRef: "3. ea. / 26. dia",
+    question: "Hogyan különül el a korlát, a feltételezés, a függőség és a kockázat az ÜIS-ben?",
+    answer: "<ul><li><strong>Korlát:</strong> rögzített megkötés (pl. pilotban meglévő KIR-t használunk).</li><li><strong>Feltételezés:</strong> még nem igazolt tervezési alap (pl. a partner tud státuszüzenetet küldeni).</li><li><strong>Függőség:</strong> más szereplő eredményétől való függés (pl. partner interfésze).</li><li><strong>Kockázat:</strong> bizonytalan jövőbeli esemény (pl. partner fejlesztése késik &rarr; pilot csúszik).</li></ul>"
+  },
+  {
+    id: "3.4b", section: 3, sectionTitle: "Az üzleti igényspecifikáció (ÜIS)",
+    sourceRef: "3. ea. / 28. dia",
+    question: "Melyik az ÜIS 5 leggyakoribb hibája és szakmai javítása?",
+    answer: "<ul><li><em>„Legyen modern.”</em> &rarr; megfigyelhető működési javulás pontosítása.</li><li>Képernyőterv helyettesíti az igényt &rarr; probléma, érintettek és üzleti cél külön leírása.</li><li>Célérték nélküli mérőszám &rarr; célérték, időpont, adatforrás és feltételek rögzítése.</li><li>Szöveg és ábra eltér &rarr; azonos lépések, szereplők és kivételek egyeztetése.</li><li>Feltételezés tényként kezelve &rarr; bizonytalanság, ellenőrzési feladat és felelős jelölése.</li></ul>"
+  },
+  {
+    id: "3.4c", section: 3, sectionTitle: "Az üzleti igényspecifikáció (ÜIS)",
+    sourceRef: "3. ea. / 29. dia",
+    question: "Melyik 5 szempont alapján értékelik az ÜIS-t (egyenként 0–5, összesen 25 pont)?",
+    answer: "<ol><li>Probléma és igény összhangja;</li><li>funkció/funkciócsomag célja és mérhető sikerkritériumai;</li><li>szerepkörök és feladatok elkülönítése;</li><li>AS-IS és TO-BE folyamatok kidolgozottsága és összhangja;</li><li>hatókör, 12 fejezet lefedése és az üzleti szint megtartása.</li></ol>"
+  },
+
+  // === 4. FEJEZET ===
+  {
+    id: "4.1a", section: 4, sectionTitle: "Kórházi Információs Rendszerek követelményei",
+    sourceRef: "4. ea. / 4–5. dia",
+    question: "Mi a követelmény fogalma, és milyen 4 szintje van az igénytől a funkcionális leírásig?",
+    answer: "A <strong>követelmény</strong> rögzített, visszakereshető és ellenőrizhető elvárás.<br><strong>4 szint:</strong> üzleti igény &rarr; felhasználói követelmény (mit vár a felhasználó) &rarr; rendszerkövetelmény (mit teljesítsen a rendszer) &rarr; funkcionális leírás (részletes felületi/eljárási működés). Egy igényhez több követelmény is tartozhat."
+  },
+  {
+    id: "4.1b", section: 4, sectionTitle: "Kórházi Információs Rendszerek követelményei",
+    sourceRef: "4. ea. / 6–7. dia",
+    question: "Mit írnak le a funkcionális követelmények, és melyik 4 területre oszlanak?",
+    answer: "A rendszer szolgáltatásait, műveleteit és adott helyzetben elvárt (vagy tiltott) viselkedését írják le:<ol><li><strong>Felhasználói felület:</strong> adatbevitel, megjelenítés, visszajelzés;</li><li><strong>Adatfeldolgozás:</strong> számítások, döntési szabályok (pl. heti statisztika);</li><li><strong>Adattárolás és elérés:</strong> rögzítés, lekérdezés, verziók visszakeresése;</li><li><strong>Ellenőrzés és vezérlés:</strong> jogosultsági, adat- és folyamatkontrollok.</li></ol>"
+  },
+  {
+    id: "4.1c", section: 4, sectionTitle: "Kórházi Információs Rendszerek követelményei",
+    sourceRef: "4. ea. / 6., 8. dia",
+    question: "Mit írnak le a nem funkcionális követelmények, és melyik 3 csoportba sorolhatók?",
+    answer: "A rendszer minőségi jellemzőit és a megvalósítás/működtetés kötöttségeit:<ol><li><strong>Termékkövetelmények:</strong> válaszidő, rendelkezésre állás, használhatóság;</li><li><strong>Szervezeti követelmények:</strong> előírt technológiai környezet, átadási rend;</li><li><strong>Külső követelmények:</strong> adatvédelmi előírások, szabványos interfészek (DICOM, HL7).</li></ol>"
+  },
+  {
+    id: "4.2a", section: 4, sectionTitle: "Kórházi Információs Rendszerek követelményei",
+    sourceRef: "4. ea. / 14–15., 20. dia",
+    question: "Mit kell előírni a KIR-ben az időkezelés és a tranzakció-/eseménynaplózás terén?",
+    answer: "<ul><li><strong>Időkezelés:</strong> az <em>esemény ideje</em> és a <em>rögzítés ideje</em> elkülönül; a kapcsolódó rendszerek órája szinkronizált.</li><li><strong>Naplózás:</strong> rögzítés, módosítás, hozzáférés, jóváhagyás, adatátadás nyoma (időpont, szereplő, objektum, művelet, eredmény), elkülönített és módosítás ellen védett tárolással.</li></ul>"
+  },
+  {
+    id: "4.2b", section: 4, sectionTitle: "Kórházi Információs Rendszerek követelményei",
+    sourceRef: "4. ea. / 18–19. dia",
+    question: "Mi a különbség a törzsadat és az eseményadat között, és miért kell verziózni a kódszótárakat?",
+    answer: "<ul><li><strong>Törzsadat:</strong> ismételten használt referenciaadat (szervezeti egység, vizsgálati katalógus — hatálybalépéssel és történettel).</li><li><strong>Eseményadat:</strong> konkrét történés (kérés, betegmozgás, lelet).</li><li><strong>Kódszótárak (BNO, OENO, HBCS, ICPC):</strong> verzió és érvényesség nélkül a régi eseményadatok jelentése utólag eltorzul.</li></ul>"
+  },
+  {
+    id: "4.2c", section: 4, sectionTitle: "Kórházi Információs Rendszerek követelményei",
+    sourceRef: "4. ea. / 16–17. dia",
+    question: "Mit jelent az adatverziózás és a dokumentumvédelem a KIR-ben?",
+    answer: "<ul><li><strong>Adatverziózás:</strong> korábbi változatok rekonstruálhatósága, állapotfüggő műveletek (piszkozat vs. lezárt), adatkörönkénti helyesbítési/archiválási szabályok.</li><li><strong>Dokumentumvédelem:</strong> az exportált és nyomtatott leletre is vonatkozik; a tűzfal nem helyettesíti a jogosultságkezelést.</li></ul>"
+  },
+  {
+    id: "4.3a", section: 4, sectionTitle: "Kórházi Információs Rendszerek követelményei",
+    sourceRef: "4. ea. / 30. dia",
+    question: "Melyik az információbiztonság 3 alappillére (CIA), és milyen jogosultsági hiba sérti őket?",
+    answer: "<ul><li><strong>Bizalmasság:</strong> illetéktelen megtekintheti vagy exportálhatja más beteg dokumentumát.</li><li><strong>Sértetlenség:</strong> jogosulatlan módosíthatja vagy jóváhagyhatja a leletet.</li><li><strong>Rendelkezésre állás:</strong> indokolatlan tiltás miatt a jogosult szakember sem éri el az adatot.</li></ul>"
+  },
+  {
+    id: "4.3b", section: 4, sectionTitle: "Kórházi Információs Rendszerek követelményei",
+    sourceRef: "4. ea. / 23–29. dia",
+    question: "Hogyan különül el az azonosítás, a hitelesítés (MFA, SSO) és a feljogosítás (RBAC, CRUD)?",
+    answer: "<ol><li><strong>Azonosítás:</strong> ki jelentkezik (felhasználói azonosító).</li><li><strong>Hitelesítés (authentikáció):</strong> kilét bizonyítása (jelszó, eszköz, valóban eltérő tényezőkre épülő MFA — két jelszó nem két tényező!). Az <strong>SSO</strong> egyszeri belépéssel több alkalmazást nyit meg, de a jogosultsági döntés független marad.</li><li><strong>Feljogosítás (authorizáció):</strong> mit végezhet a szerepkör (RBAC), adatkör és állapot alapján; ezt rögzíti a <strong>CRUD-mátrix</strong>.</li></ol>"
+  },
+  {
+    id: "4.3c", section: 4, sectionTitle: "Kórházi Információs Rendszerek követelményei",
+    sourceRef: "4. ea. / 23., 28. dia",
+    question: "Mi a „break-the-glass” (sürgősségi hozzáférés) lényege és szabálya?",
+    answer: "Szabályozott rendkívüli hozzáférés vészhelyzetben, amely csak <strong>indoklással</strong>, <strong>időkorláttal</strong> és szigorú <strong>utólagos naplóellenőrzéssel</strong> engedélyezhető."
+  },
+  {
+    id: "4.4a", section: 4, sectionTitle: "Kórházi Információs Rendszerek követelményei",
+    sourceRef: "4. ea. / 33–34. dia",
+    question: "Mit jelent a réteges architektúra, a skálázhatóság, a redundancia és a hibatűrés?",
+    answer: "<ul><li><strong>Réteges architektúra:</strong> kliens-, alkalmazás-, adat- és integrációs réteg szétválasztása.</li><li><strong>Skálázhatóság:</strong> növekvő felhasználószám vagy adatmennyiség kiszolgálása.</li><li><strong>Redundancia:</strong> tartalékelemek/kapcsolatok meghibásodás esetére.</li><li><strong>Hibatűrés:</strong> a szolgáltatás meghatározott hiba mellett is előírt szinten működik.</li></ul>"
+  },
+  {
+    id: "4.4b", section: 4, sectionTitle: "Kórházi Információs Rendszerek követelményei",
+    sourceRef: "4. ea. / 35. dia",
+    question: "Miért nem elég a „HL7/DICOM-kompatibilis” állítás egy interfészkövetelményben?",
+    answer: "Mert az interoperabilitás egyező értelmezést is követel. Meg kell adni a partnert, irányt, azonosítót, szabványt és verziót, visszaigazolást, újraküldést, duplikációkezelést és hibajelzést."
+  },
+  {
+    id: "4.4c", section: 4, sectionTitle: "Kórházi Információs Rendszerek követelményei",
+    sourceRef: "4. ea. / 38–39. dia",
+    question: "Hogyan különbözik a mentés, az archiválás és a visszatöltés?",
+    answer: "<ul><li><strong>Mentés:</strong> helyreállítható másolat megengedett adatvesztési ablakkal és helyreállítási idővel.</li><li><strong>Archiválás:</strong> hosszú távú megőrzés és visszakereshetőség.</li><li><strong>Visszatöltés:</strong> tényleges visszaállítás kipróbált eljárással — a mentés megléte önmagában nem bizonyítja a gyors helyreállíthatóságot!</li></ul>"
+  },
+  {
+    id: "4.4d", section: 4, sectionTitle: "Kórházi Információs Rendszerek követelményei",
+    sourceRef: "4. ea. / 40. dia",
+    question: "Mit foglal magában a monitorozás és az SLA (Service Level Agreement)?",
+    answer: "<strong>Monitorozás:</strong> hardver/szoftver/hálózat mérése, küszöbérték-riasztás, naplózott távfelügyelet.<br><strong>SLA:</strong> szolgáltatási időablak, rendelkezésre állás, hibaelhárítási határidők (külön kezelve a bejelentés, az elhárítás megkezdése és a helyreállítás idejét)."
+  },
+  {
+    id: "4.5a", section: 4, sectionTitle: "Kórházi Információs Rendszerek követelményei",
+    sourceRef: "4. ea. / 42–44. dia",
+    question: "Melyek a betegazonosítás, az ADT és az előjegyzés kulcskövetelményei?",
+    answer: "<ul><li><strong>Betegazonosítás:</strong> személy, betegrekord és ellátási esemény külön fogalom; ideiglenes azonosító és duplikációk naplózott összevonása.</li><li><strong>ADT:</strong> felvétel, áthelyezés, elbocsátás (a finanszírozási esetlezárás külön esemény is lehet).</li><li><strong>Előjegyzés:</strong> erőforrások és kapacitás egyeztetése; a foglalás, érkezés és ellátás megkezdése külön esemény.</li></ul>"
+  },
+  {
+    id: "4.5b", section: 4, sectionTitle: "Kórházi Információs Rendszerek követelményei",
+    sourceRef: "4. ea. / 45–50. dia",
+    question: "Melyek a klinikai dokumentáció, gyógyszerelés és elektronikus vizsgálatkérés fő szabályai?",
+    answer: "<ul><li><strong>EHR és gyógyszerelés:</strong> sablonok, piszkozat/jóváhagyás; az elrendelés és a tényleges beadás (vagy elmaradás oka) külön dokumentálandó.</li><li><strong>Vizsgálatkérés és kivételek:</strong> egyedi azonosító, beküldési ellenőrzés, státusz, eredménykapcsolás; szabályozni kell a hiányos kérést, visszavonást, módosult leletet és rendszerkiesést is.</li></ul>"
+  },
+
+  // === 5. FEJEZET ===
+  {
+    id: "5.1a", section: 5, sectionTitle: "A követelményspecifikáció (KS)",
+    sourceRef: "5. ea. / 6. dia",
+    question: "Mi a követelményspecifikáció (KS) szerepe a beszerzésben és a fejlesztésben?",
+    answer: "Megrendelői oldalon készülő, egyeztetett és ellenőrizhető rendszerelvárások gyűjteménye. Kijelöli a hatókört (a kizárások mellett a külső kapcsolatokat is), alapot ad a tenderajánlatok összehasonlításához, a tervezéshez, valamint megalapozza a tesztelést és átvételt."
+  },
+  {
+    id: "5.1b", section: 5, sectionTitle: "A követelményspecifikáció (KS)",
+    sourceRef: "5. ea. / 7. dia; 1. ea. / 17. dia",
+    question: "Melyik 10 fejezetből épül fel a KS javasolt szerkezete?",
+    answer: "<ol><li>Dokumentumadatok és cél</li><li>Hatókör és környezet</li><li>Funkcionális követelmények</li><li>Adatok és rendszerkapcsolatok</li><li>Jogosultságok és naplózás</li><li>Minőség és üzemeltetés</li><li>Prioritások és függőségek</li><li>Elfogadás és nyomon követés</li><li>Feltételezések és nyitott kérdések</li><li>Jóváhagyás és változások</li></ol>"
+  },
+  {
+    id: "5.2a", section: 5, sectionTitle: "A követelményspecifikáció (KS)",
+    sourceRef: "5. ea. / 12–13., 15. dia",
+    question: "Hogyan kell megfogalmazni egy követelményt, és milyen mezőkből áll a követelményrekord?",
+    answer: "<strong>Sablon:</strong> <em>„A rendszernek [feltétel esetén] [egy konkrét műveletet vagy eredményt] kell biztosítania.”</em> Egy azonosítóhoz egy önállóan ellenőrizhető elvárás tartozik.<br><strong>Rekord mezői:</strong> azonosító + típus, követelmény szövege, forrás + indoklás (pl. <code>ÜI-01</code>), prioritás + állapot, elfogadási feltétel."
+  },
+  {
+    id: "5.2b", section: 5, sectionTitle: "A követelményspecifikáció (KS)",
+    sourceRef: "5. ea. / 14., 26. dia",
+    question: "Hogyan tesszük ellenőrizhetővé a pontatlan elvárásokat (pl. „legyen gyors”, „mindent naplózzon”)?",
+    answer: "<ul><li><em>„Legyen gyors”</em> &rarr; 100 egyidejű felhasználó és 10 000 kérés mellett, 1 000 mérés 95%-ában a lista betöltése &le; 2 mp (elfogadás: &ge; 950 sikeres mérés).</li><li><em>„Mindent naplózzon”</em> &rarr; minden státuszváltozásnál rögzítse a kérésazonosítót, időpontot és változás forrását.</li></ul>"
+  },
+  {
+    id: "5.3a", section: 5, sectionTitle: "A követelményspecifikáció (KS)",
+    sourceRef: "5. ea. / 17–19. dia",
+    question: "Mit kell dokumentálni a KS-ben a rendszerkapcsolatokról (a „legyen integráció” helyett)?",
+    answer: "Rögzíteni kell a küldő és fogadó rendszert, az összekötő azonosítókat (beteg, ellátás, kérés), az átadott adatokat, a várt választ (nyugta, státusz, lelet), valamint a hibakezelést (újraküldés, duplikációkezelés)."
+  },
+  {
+    id: "5.3b", section: 5, sectionTitle: "A követelményspecifikáció (KS)",
+    sourceRef: "5. ea. / 21–24. dia",
+    question: "Mire szolgál a CRUD-mátrix, és mivel kell kiegészíteni a KS-ben?",
+    answer: "A <strong>CRUD-mátrix</strong> szerepkörönként és adatobjektumonként rögzíti az engedett műveleteket (Create, Read, Update, Delete). Ki kell egészíteni <strong>állapotfüggő és adatkörre vonatkozó szabályokkal</strong> (pl. a kérőorvos a saját piszkozatát CRUD-olhatja, a beküldött kérést már csak olvashatja R)."
+  },
+  {
+    id: "5.4a", section: 5, sectionTitle: "A követelményspecifikáció (KS)",
+    sourceRef: "5. ea. / 30–32. dia",
+    question: "Mit jelentenek a MoSCoW-priorizálás kategóriái?",
+    answer: "Az adott kiadásból való elhagyás következményét fejezi ki:<ul><li><strong>M — Must Have:</strong> nélkülözhetetlen, hiányában a rendszer nem fogadható el.</li><li><strong>S — Should Have:</strong> fontos, de átmeneti kerülőmegoldással halasztható.</li><li><strong>C — Could Have:</strong> hasznos kiegészítés, kapacitáshiánynál elsőként halasztható.</li><li><strong>W — Won't Have this time:</strong> ebben a kiadásban tudatosan nem készül el.</li></ul>"
+  },
+  {
+    id: "5.4b", section: 5, sectionTitle: "A követelményspecifikáció (KS)",
+    sourceRef: "5. ea. / 29. dia",
+    question: "Miben különbözik a prioritás, az állapot és a függőség?",
+    answer: "<ul><li><strong>Prioritás:</strong> jelentőség egy adott kiadásban (MoSCoW).</li><li><strong>Állapot:</strong> egyeztetési státusz (tervezet, egyeztetés alatt, jóváhagyott, elvetett) — egy <em>Must</em> követelmény is lehet egyeztetés alatt.</li><li><strong>Függőség:</strong> másik követelmény vagy külső szolgáltatás előfeltétele (a <em>Must</em> teljesítéséhez függőségeit is biztosítani kell).</li></ul>"
+  },
+  {
+    id: "5.5a", section: 5, sectionTitle: "A követelményspecifikáció (KS)",
+    sourceRef: "5. ea. / 33–37. dia",
+    question: "Mi a nyomon követhetőségi mátrix szerepe, és hogyan kapcsolódik a tenderhez?",
+    answer: "Mindkét irányban összeköti az <strong>üzleti igényt &harr; követelményt &harr; megvalósítási elemet &harr; tesztet &harr; bizonyítékot</strong>. A tenderben az ajánlattevő válasza és az átvételi igazolás is ugyanahhoz a követelményazonosítóhoz kötődik. (Pl. <code>F-01</code>-nél azt is ellenőrizni kell, hogy a kérés tényleg nem jutott el a diagnosztikához.)"
+  },
+  {
+    id: "5.5b", section: 5, sectionTitle: "A követelményspecifikáció (KS)",
+    sourceRef: "5. ea. / 38–39. dia",
+    question: "Hogyan különül el a tény, a korlát, a feltételezés, a függőség és a nyitott kérdés a KS-ben?",
+    answer: "<ul><li><strong>Tény:</strong> igazolt állítás.</li><li><strong>Korlát:</strong> rögzített megkötés.</li><li><strong>Feltételezés:</strong> igazolandó tervezési alap (nem válhat észrevétlenül végleges előírássá).</li><li><strong>Függőség:</strong> külső előfeltétel.</li><li><strong>Nyitott kérdés:</strong> hiányzó döntés, amelyhez felelős és határidő szükséges.</li></ul>"
+  },
+  {
+    id: "5.6a", section: 5, sectionTitle: "A követelményspecifikáció (KS)",
+    sourceRef: "5. ea. / 41–42. dia",
+    question: "Melyek a követelmények 6 minőségi kritériumai és a 4 külön vizsgálattípus?",
+    answer: "<strong>6 kritérium:</strong> egyértelműség, önálló ellenőrizhetőség, teljesség, konzisztencia, megvalósíthatóság, nyomon követhetőség.<br><strong>4 vizsgálat:</strong> követelmények validálása (valós igény?), dokumentum ellenőrzése (teljes/konzisztens?), teljesítés igazolása (teszt/mérés), elfogadás."
+  },
+  {
+    id: "5.6b", section: 5, sectionTitle: "A követelményspecifikáció (KS)",
+    sourceRef: "5. ea. / 43–44. dia",
+    question: "Hogyan történik a KS jóváhagyása és a jóváhagyás utáni változáskezelés?",
+    answer: "A jóváhagyás egy azonosított dokumentumverzió közös (szakmai, IT, biztonsági, üzemeltetési) elfogadása. Utána új igény csak dokumentált <strong>hatásvizsgálattal</strong> (jogosultság, partner értesítése, naplózás, tesztek, költség és ütemezés) és verziózott döntéssel vezethető be."
+  },
+
+  // === 6. FEJEZET ===
+  {
+    id: "6.1a", section: 6, sectionTitle: "A funkcionális specifikáció (FS)",
+    sourceRef: "6. ea. / 4–6. dia",
+    question: "Mi a funkcionális specifikáció (FS) kettős felhasználása a fejlesztési ciklusban?",
+    answer: "<ol><li><strong>Fejlesztés előtt:</strong> a fejlesztés és tesztelés egyeztetett alapja (az előzetes FS-jóváhagyás külön döntés).</li><li><strong>Átadáskor:</strong> a ténylegesen kiadott működés dokumentációja (a működő rendszer átvétele egy második, külön döntés).</li></ol>"
+  },
+  {
+    id: "6.1b", section: 6, sectionTitle: "A funkcionális specifikáció (FS)",
+    sourceRef: "6. ea. / 7. dia; 1. ea. / 18. dia",
+    question: "Melyik 7 fejezetből épül fel az FS javasolt szerkezete?",
+    answer: "<ol><li>Cél, hatókör és hivatkozások (kétirányú visszavezethetőség)</li><li>Szereplők, események és működési folyamat</li><li>Képernyők, gombok, mezők és szabályok (adatszótár)</li><li>Jogosultságok, hibák, kivételek, párhuzamosság és naplózás</li><li>Lekérdezések, kimutatások, export és nyomtatás</li><li>Adatátadás (interfész, idempotencia) és paraméterezés</li><li>Ellenőrzés (tesztpéldák) és dokumentumkezelés</li></ol>"
+  },
+  {
+    id: "6.2a", section: 6, sectionTitle: "A funkcionális specifikáció (FS)",
+    sourceRef: "6. ea. / 15. dia",
+    question: "Milyen elemei vannak a szereplő- és indításleírásnak az FS-ben?",
+    answer: "Elkülönítjük az <strong>elsődleges szereplőt</strong> (kérőorvos), a <strong>támogató szereplőt</strong> (LIS), a <strong>kiváltó eseményt</strong> (Beküldés), az <strong>előfeltételt</strong> (belépett, jogosult, aktív ellátás) és a <strong>sikeres utófeltételt</strong> (rögzített, partner által nyugtázott kérés). Az előfeltétel, az adatellenőrzés és az utófeltétel eltérő fogalom!"
+  },
+  {
+    id: "6.2b", section: 6, sectionTitle: "A funkcionális specifikáció (FS)",
+    sourceRef: "6. ea. / 16., 23–24. dia",
+    question: "Mit rögzít az adatszótár, és mire szolgál a döntési tábla az FS-ben?",
+    answer: "<strong>Adatszótár:</strong> minden mezőnél az azonosító (<code>testCode</code>, <code>urgency</code>), típus, forrás (csak olvasható vs. szerkeszthető), alapérték, kötelezőség és ellenőrzési szabály.<br><strong>Döntési tábla:</strong> összetett szabályok és határértékek egyértelmű rögzítése (pl. &ge; 28 napos vizitköz: 27 nap eltérés, 28 nap rendben, hiányzó dátum saját szabályon kettős hiba nélkül)."
+  },
+  {
+    id: "6.3", section: 6, sectionTitle: "A funkcionális specifikáció (FS)",
+    sourceRef: "6. ea. / 21., 44. dia",
+    question: "Hogyan működik a vizsgálatkérés állapotmodellje az FS-ben?",
+    answer: "A „Mentve” és a „Partner által nyugtázva” külön állapot:<ul><li><strong>Piszkozat</strong> &rarr; hiányos adat: marad <em>Piszkozat</em> (nincs küldés); érvényes adat + jog: <strong>Átadásra vár</strong>.</li><li><strong>Átadásra vár</strong> &rarr; timeout: marad <em>Átadásra vár</em> (ismétlés azonos kulccsal); partner elutasít: <strong>Elutasítva</strong>; partner nyugta: <strong>Nyugtázott</strong>.</li><li><strong>Nyugtázott</strong> &rarr; dupla nyugta: marad <em>Nyugtázott</em> (nincs új átmenet).</li></ul>"
+  },
+  {
+    id: "6.4a", section: 6, sectionTitle: "A funkcionális specifikáció (FS)",
+    sourceRef: "6. ea. / 26–27. dia",
+    question: "Mit kell leírni az FS-ben a jogosultságról és a kivételkezelésről?",
+    answer: "<ul><li><strong>Jogosultság:</strong> művelethez, adatkörhöz és állapothoz kötve (pl. asszisztens hozhat létre piszkozatot, csak orvos küldheti be; nyugtázott kérés külön folyamattal módosítható).</li><li><strong>Kivételkezelés:</strong> a hibaüzenet mellett rögzíteni kell a tiltást, az adatállapotot (pl. piszkozat megmarad) és a következő lépést. A <em>figyelmeztetés</em> és a <em>blokkoló hiba</em> eltérő működés.</li></ul>"
+  },
+  {
+    id: "6.4b", section: 6, sectionTitle: "A funkcionális specifikáció (FS)",
+    sourceRef: "6. ea. / 28. dia",
+    question: "Hogyan kezeljük a 4 tipikus párhuzamossági és tranzakciós helyzetet az FS-ben?",
+    answer: "<ul><li><strong>Dupla kattintás a Beküldésre:</strong> nem hoz létre két kérést.</li><li><strong>Két felhasználó egyidejű szerkesztése:</strong> verzióellenőrzés jelzi az ütközést, nincs csendes felülírás.</li><li><strong>Mentés közbeni hálózati szakadás:</strong> visszaolvasás tisztázza, létrejött-e a kérés; az ismétlés az eredeti kulcsot használja.</li><li><strong>Lejárt munkamenet:</strong> nincs védett művelet; a mentetlen adat sorsa külön szabályozott.</li></ul>"
+  },
+  {
+    id: "6.5a", section: 6, sectionTitle: "A funkcionális specifikáció (FS)",
+    sourceRef: "6. ea. / 30–32. dia",
+    question: "Mire kell figyelni a lekérdezések, dátumhatárok és export/nyomtatás specifikálásakor?",
+    answer: "<ul><li><strong>Lekérdezés:</strong> szűrők, oszlopok, rendezés, üres eredmény szövege, jogosultsági szűrés, és pontos időhatár (félig nyitott intervallum: kezdő &le; t &lt; záró, időzónával).</li><li><strong>Kimutatás/CSV/nyomtatás:</strong> külön szerződés (pl. ne számoljon duplán státuszeseményeket; CSV képletinjekció elleni védelem; nyomtatásban oldaltörés és kérésazonosító).</li></ul>"
+  },
+  {
+    id: "6.5b", section: 6, sectionTitle: "A funkcionális specifikáció (FS)",
+    sourceRef: "6. ea. / 35–36. dia",
+    question: "Mit jelent a verziózott mapping és az idempotens adatátadás?",
+    answer: "<ul><li><strong>Verziózott mapping:</strong> a mezőmegfeleltetés rögzített, verziózott szabály (nincs találgatott helyettesítő kód).</li><li><strong>Idempotencia:</strong> ugyanazzal a kéréskulccsal érkező ismételt küldés vagy késő nyugta nem hoz létre új kérést; azonos kulcs alatti eltérő tartalomnál konfliktuskezelés történik.</li></ul>"
+  },
+  {
+    id: "6.5c", section: 6, sectionTitle: "A funkcionális specifikáció (FS)",
+    sourceRef: "6. ea. / 37. dia",
+    question: "Mit kell specifikálni a működési paraméterekről az FS-ben?",
+    answer: "A változtatható értékek (pl. <code>ackTimeout</code>, <code>maxRetries</code>, <code>retryDelay</code>, <code>codeMappingVersion</code>) megengedett határait, módosítási jogát, naplózását és hatálybalépését (a folyamatban lévő ügyekre vonatkozik-e)."
+  },
+  {
+    id: "6.6a", section: 6, sectionTitle: "A funkcionális specifikáció (FS)",
+    sourceRef: "6. ea. / 39–40. dia",
+    question: "Mit kell tesztelni az FS-ben a normál úton túl (Adott–Amikor–Akkor)?",
+    answer: "Kötelező tesztelni a szabályokat (hiányzó mező &rarr; nincs küldés, adat megmarad), a jogosultsági tiltást (asszisztens beküldési próbája), a késő nyugtát, a dupla küldést (idempotencia) és az időtúllépési határokat (határ előtt, rajta, utána)."
+  },
+  {
+    id: "6.6b", section: 6, sectionTitle: "A funkcionális specifikáció (FS)",
+    sourceRef: "6. ea. / 41–42. dia",
+    question: "Hogyan követjük a dokumentum- és szoftververziókat, valamint a változási hatást az FS-ben?",
+    answer: "A dokumentum állapotát (pl. <code>FS v1.0</code>, <code>v1.1</code>) és a szoftver állapotát (pl. <code>R1.2</code> kiadás) külön követjük. Egy változásazonosítóhoz (pl. <code>CR-07</code>) teljes hatásvizsgálat tartozik a követelményekig, mezőkig, interfészekig és tesztekig. (A „végleges” fájlnév nem helyettesíti a verziókezelést!)"
+  },
+
+  // === 7. FEJEZET ===
+  {
+    id: "7.1a", section: 7, sectionTitle: "Megrendeléstől a bevezetésig: megvalósítás, tesztelés és élesindulás",
+    sourceRef: "7. ea. / 4. dia",
+    question: "Miben különbözik a megvalósítás, a konfiguráció (paraméterezés) és a bevezetés?",
+    answer: "<ul><li><strong>Megvalósítás:</strong> a követelmények szerinti tervezés és fejlesztés.</li><li><strong>Paraméterezés:</strong> kész termék meglévő lehetőségeinek helyi beállítása (rendelési idők, kötelező mezők).</li><li><strong>Bevezetés:</strong> tágabb folyamat — adatok előkészítése, jogosultságok, interfészek ellenőrzése, oktatás és élesítés.</li></ul>"
+  },
+  {
+    id: "7.1b", section: 7, sectionTitle: "Megrendeléstől a bevezetésig: megvalósítás, tesztelés és élesindulás",
+    sourceRef: "7. ea. / 7. dia",
+    question: "Mi a rendszertervezés és a Business Analyst (BA) szerepe a megvalósításban?",
+    answer: "Az FS az elvárt működést, a <strong>rendszertervezés</strong> a műszaki megvalósítást (komponensek, adatkezelés, integráció) dolgozza ki. A <strong>BA</strong> visszavetíti a műszaki megoldást a szakmai elvárásra (pl. megszakadt labor-visszajelzésnél is legyen érthető státusza az orvosnak)."
+  },
+  {
+    id: "7.1c", section: 7, sectionTitle: "Megrendeléstől a bevezetésig: megvalósítás, tesztelés és élesindulás",
+    sourceRef: "7. ea. / 17. dia",
+    question: "Hogyan különül el a pontosítás, a változtatási igény és a megvalósítási hiba?",
+    answer: "<ul><li><strong>Pontosítás:</strong> meglévő elvárás részletének tisztázása (pl. hibaüzenet szövege).</li><li><strong>Változtatási igény:</strong> új vagy módosított elvárás (pl. utólag kért kötelező sürgősségi indoklás).</li><li><strong>Hiba:</strong> a jóváhagyott működéstől való eltérés (pl. tiltás ellenére beküldhető üres kérés).</li></ul>"
+  },
+  {
+    id: "7.1d", section: 7, sectionTitle: "Megrendeléstől a bevezetésig: megvalósítás, tesztelés és élesindulás",
+    sourceRef: "7. ea. / 18. dia",
+    question: "Melyik 4 környezetet különítjük el a kiadás és élesítés során?",
+    answer: "<ol><li><strong>Fejlesztői:</strong> itt készülnek a változtatások;</li><li><strong>Teszt:</strong> ismert verzióval, beállítással és adatokkal ellenőrizzük;</li><li><strong>Oktatási:</strong> gyakorlást támogatja;</li><li><strong>Éles:</strong> tényleges intézményi munkavégzés.</li></ol>"
+  },
+  {
+    id: "7.2a", section: 7, sectionTitle: "Megrendeléstől a bevezetésig: megvalósítás, tesztelés és élesindulás",
+    sourceRef: "7. ea. / 9–11. dia",
+    question: "Miben különbözik a vízesés, az iteratív és az inkrementális fejlesztés?",
+    answer: "<ul><li><strong>Vízesés:</strong> egymásra épülő, lezárt szakaszok (tiszta mérföldkövek, de késői félreértés drágán javítható).</li><li><strong>Iteratív:</strong> ugyanazon funkció ismételt kipróbálása és finomítása (nem feltétlenül bővül új képességgel).</li><li><strong>Inkrementális:</strong> használható, önálló értéket adó részek fokozatos hozzáadása (üres képernyő még nem inkrementum).</li></ul>"
+  },
+  {
+    id: "7.2b", section: 7, sectionTitle: "Megrendeléstől a bevezetésig: megvalósítás, tesztelés és élesindulás",
+    sourceRef: "7. ea. / 12–16. dia",
+    question: "Hogyan működik a Scrum, a Kanban és a hibrid megközelítés?",
+    answer: "<ul><li><strong>Scrum:</strong> rövid Sprintek (&le; 1 hó), Product Backlog (Product Owner), Developers, Scrum Master, Definition of Done. (A Sprint Review még nem szerződéses átvétel!)</li><li><strong>Kanban:</strong> oszlopos tábla, munkaáramlás és WIP-korlát a szűk keresztmetszetek láthatóvá tételére.</li><li><strong>Hibrid:</strong> iteratív fejlesztés + rögzített intézményi tesztelési és indulási mérföldkövek.</li></ul>"
+  },
+  {
+    id: "7.3a", section: 7, sectionTitle: "Megrendeléstől a bevezetésig: megvalósítás, tesztelés és élesindulás",
+    sourceRef: "7. ea. / 20–21. dia",
+    question: "Mi a különbség a statikus/dinamikus teszt és a verifikáció/validáció (V&V) között?",
+    answer: "<ul><li><strong>Statikus vs. dinamikus:</strong> a statikus futtatás nélkül vizsgál (FS átolvasása), a dinamikus futtatással.</li><li><strong>Verifikáció:</strong> teljesíti-e a leírt elvárást (<em>„jól csináljuk-e a rendszert?”</em>).</li><li><strong>Validáció:</strong> kielégíti-e a napi munka valós igényét (<em>„a jó rendszert csináljuk-e?”</em>).</li></ul>"
+  },
+  {
+    id: "7.3b", section: 7, sectionTitle: "Megrendeléstől a bevezetésig: megvalósítás, tesztelés és élesindulás",
+    sourceRef: "7. ea. / 22–26. dia",
+    question: "Melyik a 4 fő tesztszint, és mit jelent a UAT?",
+    answer: "<ol><li><strong>Komponensteszt:</strong> kisebb egység (pl. mezőellenőrzés).</li><li><strong>Integrációs teszt:</strong> kapcsolt elemek (HIS &harr; LIS).</li><li><strong>Rendszerteszt:</strong> teljes folyamat végponttól végpontig.</li><li><strong>Elfogadási teszt (UAT):</strong> szakmai felhasználók valós eseteken.</li></ol>A UAT nem bemutató: előre rögzített eseteket hajtanak végre, összevetve az elvárt és tényleges eredményt."
+  },
+  {
+    id: "7.4a", section: 7, sectionTitle: "Megrendeléstől a bevezetésig: megvalósítás, tesztelés és élesindulás",
+    sourceRef: "7. ea. / 25., 27. dia",
+    question: "Miből áll egy jó teszteset és egy jó hibajegy?",
+    answer: "<ul><li><strong>Teszteset:</strong> cél, kiinduló helyzet (szerepkör, adat, állapot), művelet, <strong>előre rögzített</strong> elvárt eredmény, tényleges eredmény és bizonyíték (hibás, tiltott és kiesési esetekre is).</li><li><strong>Hibajegy:</strong> környezet, verzió, szerepkör, adat, lépések, elvárt és tényleges eredmény; a tényt el kell különíteni a feltételezett októl.</li></ul>"
+  },
+  {
+    id: "7.4b", section: 7, sectionTitle: "Megrendeléstől a bevezetésig: megvalósítás, tesztelés és élesindulás",
+    sourceRef: "7. ea. / 28–29. dia",
+    question: "Mi a különbség a súlyosság/prioritás, illetve a javításellenőrzés/regresszió között?",
+    answer: "<ul><li><strong>Súlyosság vs. prioritás:</strong> a <em>súlyosság</em> az eltérés következménye; a <em>prioritás</em> a javítás sürgőssége (befolyásolja a kerülőmegoldás és az indulás dátuma).</li><li><strong>Javításellenőrzés vs. regresszió:</strong> a <em>javításellenőrzés</em> a korábban hibás esetet ismétli meg; a <em>regressziós teszt</em> azt vizsgálja, nem rontott-e el más, kapcsolódó funkciót.</li></ul>"
+  },
+  {
+    id: "7.5a", section: 7, sectionTitle: "Megrendeléstől a bevezetésig: megvalósítás, tesztelés és élesindulás",
+    sourceRef: "7. ea. / 32–36. dia",
+    question: "Mit tartalmaz az intézményi/osztályos felmérés és a paraméterezés ellenőrzése (előjegyzés példán)?",
+    answer: "<ul><li><strong>Intézményi adatfelmérés:</strong> telephelyek, osztályok, ágyak, rendelések — szakmai adatgazdával és hatályossággal.</li><li><strong>Osztályos felmérés:</strong> napi munka, normál út és kivételek.</li><li><strong>Paraméterezés (pl. hétfő 8–12, 20 p., 1 beteg/sáv):</strong> tesztelni kell normál és tiltott esettel (2. beteg, időn kívül, kivételnap), valamint jogosultsággal (menüpont elrejtése nem elég!).</li></ul>"
+  },
+  {
+    id: "7.5b", section: 7, sectionTitle: "Megrendeléstől a bevezetésig: megvalósítás, tesztelés és élesindulás",
+    sourceRef: "7. ea. / 37–38. dia",
+    question: "Hogyan különül el a migráció vs. konverzió, valamint a technikai átadás vs. szakmai befogadás?",
+    answer: "<ul><li><strong>Migráció vs. konverzió:</strong> a <em>migráció</em> az adatátvitel, a <em>konverzió</em> a forma/kód átalakítása a szakmai jelentés megőrzésével (próbaátvétellel ellenőrizve).</li><li><strong>Technikai átadás vs. szakmai befogadás:</strong> a <em>technikai átadás</em> csak azt jelzi, hogy az üzenet megérkezett; a <em>szakmai befogadás</em> azt, hogy a tartalom érvényes-e. Időtúllépéskor kérésazonosítóval kell tisztázni a sorsát.</li></ul>"
+  },
+  {
+    id: "7.5c", section: 7, sectionTitle: "Megrendeléstől a bevezetésig: megvalósítás, tesztelés és élesindulás",
+    sourceRef: "7. ea. / 39. dia",
+    question: "Milyen elveken alapul a felhasználói és a kulcsfelhasználói (TTT — Train the Trainer) oktatás?",
+    answer: "Teljes feladatot tanítunk (beleértve a hibajavítást és kiesési rendet), nem csak gombokat, lehetőleg az élesedő verzión. A kulcsfelhasználó a helyi folyamatot ismerő munkatárs, aki segíti a napi használatot és a problémák továbbítását."
+  },
+  {
+    id: "7.6a", section: 7, sectionTitle: "Megrendeléstől a bevezetésig: megvalósítás, tesztelés és élesindulás",
+    sourceRef: "7. ea. / 41. dia",
+    question: "Melyik a 3 fő átállási stratégia az éles indulásnál?",
+    answer: "<ul><li><strong>Pilot:</strong> kijelölt szervezeti vagy funkcionális körben való kipróbálás (akár élesben).</li><li><strong>Fokozatos átállás:</strong> egymást követő körök állnak át (meg kell oldani a régi és új együttélését).</li><li><strong>Egyszeri (D-day) átállás:</strong> a kijelölt teljes kör közös időpontban vált (nagyobb egyszeri felkészültség).</li></ul>"
+  },
+  {
+    id: "7.6b", section: 7, sectionTitle: "Megrendeléstől a bevezetésig: megvalósítás, tesztelés és élesindulás",
+    sourceRef: "7. ea. / 42–44. dia",
+    question: "Mit vizsgál a Go/No-Go döntés, az üzemzavari/visszaállási terv és a stabilizáció?",
+    answer: "<ul><li><strong>Go/No-Go:</strong> kritikus folyamatok, adatok, jogosultságok (éjszakai műszak is!), oktatás, támogatás, nyitott hibák kerülőeljárása.</li><li><strong>Üzemzavari és visszaállási terv:</strong> puszta backup-visszatöltés nem rendezi a közben a LIS-ben vagy papíron keletkezett adatokat &rarr; adategyeztetési terv kell.</li><li><strong>Stabilizáció:</strong> megerősített támogatás; akkor zárható le, ha a kritikus működés stabil és a napi támogatás átveszi a nyitott tételeket.</li></ul>"
+  },
+  {
+    id: "7.6c", section: 7, sectionTitle: "Megrendeléstől a bevezetésig: megvalósítás, tesztelés és élesindulás",
+    sourceRef: "7. ea. / 45–47. dia",
+    question: "Hogyan különül el az incidens, a probléma és a változtatás, és miért fontos az eredménykövetés?",
+    answer: "<ul><li><strong>Incidens:</strong> szolgáltatás kiesése/romlása (cél: gyors helyreállítás).</li><li><strong>Probléma:</strong> visszatérő incidensek mögötti kiváltó ok (cél: megelőzés).</li><li><strong>Változtatás:</strong> új igény vagy tartós módosítás (hatásvizsgálattal).</li></ul><strong>Eredménykövetés:</strong> indulás után visszatérünk az eredeti üzleti célhoz és sikerkritériumhoz (a csökkenő hibaszámot az összes esetszámmal együtt értékeljük)."
+  },
+
+  // === 8. FEJEZET: ÖSSZETÉVESZTETT FOGALOMPÁROK ===
+  {
+    id: "8.1a", section: 8, sectionTitle: "Összefoglaló: fogalompárok és rövidítések",
+    sourceRef: "8. fejezet / 2. táblázat",
+    question: "Fogalompár: Tünet vs. ok vs. következmény",
+    answer: "<ul><li><strong>Tünet:</strong> észlelt jel (pl. telefonos visszakérdezés).</li><li><strong>Ok:</strong> kiváltó tényező (pl. eltérő sablonok).</li><li><strong>Következmény:</strong> működési hatás (pl. késedelem, többletmunka).</li></ul>"
+  },
+  {
+    id: "8.1b", section: 8, sectionTitle: "Összefoglaló: fogalompárok és rövidítések",
+    sourceRef: "8. fejezet / 2. táblázat",
+    question: "Fogalompár: Korlát vs. feltételezés vs. kockázat",
+    answer: "<ul><li><strong>Korlát:</strong> adott, rögzített megkötés.</li><li><strong>Feltételezés:</strong> még igazolandó tervezési alap.</li><li><strong>Kockázat:</strong> bizonytalan jövőbeli esemény (hatással és kezelési tervvel).</li></ul>"
+  },
+  {
+    id: "8.1c", section: 8, sectionTitle: "Összefoglaló: fogalompárok és rövidítések",
+    sourceRef: "8. fejezet / 2. táblázat",
+    question: "Fogalompár: Authentikáció vs. authorizáció",
+    answer: "<ul><li><strong>Authentikáció (hitelesítés):</strong> a kilét igazolása (jelszó, MFA, SSO).</li><li><strong>Authorizáció (feljogosítás):</strong> a műveleti jogok meghatározása (RBAC, CRUD).</li></ul>"
+  },
+  {
+    id: "8.1d", section: 8, sectionTitle: "Összefoglaló: fogalompárok és rövidítések",
+    sourceRef: "8. fejezet / 2. táblázat",
+    question: "Fogalompár: Törzsadat vs. eseményadat",
+    answer: "<ul><li><strong>Törzsadat:</strong> ismételten használt referenciaadat (vizsgálati katalógus, osztály).</li><li><strong>Eseményadat:</strong> konkrét történéshez kötött adat (vizsgálatkérés, lelet).</li></ul>"
+  },
+  {
+    id: "8.1e", section: 8, sectionTitle: "Összefoglaló: fogalompárok és rövidítések",
+    sourceRef: "8. fejezet / 2. táblázat",
+    question: "Fogalompár: Mentés vs. archiválás",
+    answer: "<ul><li><strong>Mentés:</strong> gyors helyreállításra szolgáló másolat.</li><li><strong>Archiválás:</strong> hosszú távú megőrzés és visszakereshetőség.</li></ul>"
+  },
+  {
+    id: "8.1f", section: 8, sectionTitle: "Összefoglaló: fogalompárok és rövidítések",
+    sourceRef: "8. fejezet / 2. táblázat",
+    question: "Fogalompár: Verifikáció vs. validáció",
+    answer: "<ul><li><strong>Verifikáció:</strong> teljesíti-e a megoldás a specifikációt (<em>„jól csináljuk-e?”</em>).</li><li><strong>Validáció:</strong> kielégíti-e a valós klinikai/felhasználói igényt (<em>„a jó rendszert csináljuk-e?”</em>).</li></ul>"
+  },
+  {
+    id: "8.1g", section: 8, sectionTitle: "Összefoglaló: fogalompárok és rövidítések",
+    sourceRef: "8. fejezet / 2. táblázat",
+    question: "Fogalompár: Súlyosság vs. prioritás",
+    answer: "<ul><li><strong>Súlyosság:</strong> a hiba következményének mértéke.</li><li><strong>Prioritás:</strong> a javítás sürgőssége/sorrendje (a kerülőmegoldás és az indulás is befolyásolja).</li></ul>"
+  },
+  {
+    id: "8.1h", section: 8, sectionTitle: "Összefoglaló: fogalompárok és rövidítések",
+    sourceRef: "8. fejezet / 2. táblázat",
+    question: "Fogalompár: Incidens vs. probléma vs. változtatás",
+    answer: "<ul><li><strong>Incidens:</strong> üzemzavar gyors elhárítása, működés helyreállítása.</li><li><strong>Probléma:</strong> visszatérő incidensek gyökérokának feltárása.</li><li><strong>Változtatás:</strong> új igény vagy tartós módosítás megvalósítása.</li></ul>"
+  },
+
+  // === 8. FEJEZET: RÖVIDÍTÉSEK ÉS FOGALOMTÁR ===
+  {
+    id: "8.2a", section: 8, sectionTitle: "Összefoglaló: fogalompárok és rövidítések",
+    sourceRef: "8. fejezet / Fogalomtár",
+    question: "Mit jelent az ADT rövidítés?",
+    answer: "<strong>Admission, Discharge, Transfer</strong> — Felvétel, elbocsátás, áthelyezés (betegmozgás-kezelés az ellátási esemény során)."
+  },
+  {
+    id: "8.2b", section: 8, sectionTitle: "Összefoglaló: fogalompárok és rövidítések",
+    sourceRef: "8. fejezet / Fogalomtár",
+    question: "Mit jelent az AS-IS és a TO-BE?",
+    answer: "<strong>AS-IS:</strong> jelenlegi működés.<br><strong>TO-BE:</strong> kívánt célműködés."
+  },
+  {
+    id: "8.2c", section: 8, sectionTitle: "Összefoglaló: fogalompárok és rövidítések",
+    sourceRef: "8. fejezet / Fogalomtár",
+    question: "Mit jelent a BA és az RE rövidítés?",
+    answer: "<strong>BA:</strong> <em>Business Analyst</em> (üzleti elemző).<br><strong>RE:</strong> <em>Requirements Engineer</em> (követelménymérnök)."
+  },
+  {
+    id: "8.2d", section: 8, sectionTitle: "Összefoglaló: fogalompárok és rövidítések",
+    sourceRef: "8. fejezet / Fogalomtár",
+    question: "Mit jelent a BPMN 2.0?",
+    answer: "<strong>Business Process Model and Notation</strong> — Szabványos ügyviteli folyamatábra-jelölés."
+  },
+  {
+    id: "8.2e", section: 8, sectionTitle: "Összefoglaló: fogalompárok és rövidítések",
+    sourceRef: "8. fejezet / Fogalomtár",
+    question: "Mit jelent a CIA rövidítés az információbiztonságban?",
+    answer: "<strong>Confidentiality, Integrity, Availability</strong> — Bizalmasság, sértetlenség, rendelkezésre állás."
+  },
+  {
+    id: "8.2f", section: 8, sectionTitle: "Összefoglaló: fogalompárok és rövidítések",
+    sourceRef: "8. fejezet / Fogalomtár",
+    question: "Mit jelent a CIS, a HIS és a KIR?",
+    answer: "<strong>CIS:</strong> Klinikai Információs Rendszer.<br><strong>HIS:</strong> <em>Hospital Information System</em>.<br><strong>KIR:</strong> Kórházi Információs Rendszer."
+  },
+  {
+    id: "8.2g", section: 8, sectionTitle: "Összefoglaló: fogalompárok és rövidítések",
+    sourceRef: "8. fejezet / Fogalomtár",
+    question: "Mit jelent a CRUD?",
+    answer: "<strong>Create, Read, Update, Delete</strong> — Létrehozás, olvasás, módosítás, törlés (adatkezelési alapműveletek)."
+  },
+  {
+    id: "8.2h", section: 8, sectionTitle: "Összefoglaló: fogalompárok és rövidítések",
+    sourceRef: "8. fejezet / Fogalomtár",
+    question: "Mit jelent a DICOM és a HL7?",
+    answer: "<strong>DICOM:</strong> Orvosi képalkotási szabvány.<br><strong>HL7:</strong> Egészségügyi adatcsere-szabvány."
+  },
+  {
+    id: "8.2i", section: 8, sectionTitle: "Összefoglaló: fogalompárok és rövidítések",
+    sourceRef: "8. fejezet / Fogalomtár",
+    question: "Mit jelent az EHR?",
+    answer: "<strong>Electronic Health Record</strong> — Elektronikus egészségügyi dokumentáció."
+  },
+  {
+    id: "8.2j", section: 8, sectionTitle: "Összefoglaló: fogalompárok és rövidítések",
+    sourceRef: "8. fejezet / Fogalomtár",
+    question: "Mit jelent az ERP, a HR és az IDM?",
+    answer: "<strong>ERP:</strong> Gazdasági rendszer.<br><strong>HR:</strong> Humánerőforrás.<br><strong>IDM:</strong> Identitáskezelés."
+  },
+  {
+    id: "8.2k", section: 8, sectionTitle: "Összefoglaló: fogalompárok és rövidítések",
+    sourceRef: "8. fejezet / Fogalomtár",
+    question: "Mit jelent az ESB / Middleware?",
+    answer: "<strong>Enterprise Service Bus</strong> — Rendszerek közötti integrációs réteg."
+  },
+  {
+    id: "8.2l", section: 8, sectionTitle: "Összefoglaló: fogalompárok és rövidítések",
+    sourceRef: "8. fejezet / Fogalomtár",
+    question: "Mit jelent az ÜIS, a KS és az FS?",
+    answer: "<strong>ÜIS:</strong> Üzleti igényspecifikáció.<br><strong>KS:</strong> Követelményspecifikáció.<br><strong>FS:</strong> Funkcionális specifikáció."
+  },
+  {
+    id: "8.2m", section: 8, sectionTitle: "Összefoglaló: fogalompárok és rövidítések",
+    sourceRef: "8. fejezet / Fogalomtár",
+    question: "Mit jelent az idempotencia az adatátadásban?",
+    answer: "Többszöri azonos kérésküldés (vagy dupla nyugta) esetén is csak egyetlen üzleti művelet jön létre."
+  },
+  {
+    id: "8.2n", section: 8, sectionTitle: "Összefoglaló: fogalompárok és rövidítések",
+    sourceRef: "8. fejezet / Fogalomtár",
+    question: "Mit jelent a LIS, a RIS és a PACS?",
+    answer: "<strong>LIS:</strong> Laboratóriumi információs rendszer.<br><strong>RIS:</strong> Radiológiai információs rendszer.<br><strong>PACS:</strong> Képarchiváló és kommunikációs rendszer."
+  },
+  {
+    id: "8.2o", section: 8, sectionTitle: "Összefoglaló: fogalompárok és rövidítések",
+    sourceRef: "8. fejezet / Fogalomtár",
+    question: "Mit jelent a MoSCoW?",
+    answer: "<strong>Must, Should, Could, Won't have this time</strong> — Kiadásalapú priorizálási módszer."
+  },
+  {
+    id: "8.2p", section: 8, sectionTitle: "Összefoglaló: fogalompárok és rövidítések",
+    sourceRef: "8. fejezet / Fogalomtár",
+    question: "Mit jelent az RBAC, az SSO és az MFA?",
+    answer: "<strong>RBAC:</strong> Szerepköralapú hozzáférés-kezelés.<br><strong>SSO:</strong> Egyszeri bejelentkezés.<br><strong>MFA:</strong> Többtényezős hitelesítés."
+  },
+  {
+    id: "8.2q", section: 8, sectionTitle: "Összefoglaló: fogalompárok és rövidítések",
+    sourceRef: "8. fejezet / Fogalomtár",
+    question: "Mit jelent az SLA és a TCO?",
+    answer: "<strong>SLA:</strong> <em>Service Level Agreement</em> (szolgáltatási szintű megállapodás).<br><strong>TCO:</strong> <em>Total Cost of Ownership</em> (teljes életciklusköltség)."
+  },
+  {
+    id: "8.2r", section: 8, sectionTitle: "Összefoglaló: fogalompárok és rövidítések",
+    sourceRef: "8. fejezet / Fogalomtár",
+    question: "Mit jelent a TTT és a UAT?",
+    answer: "<strong>TTT:</strong> <em>Train the Trainer</em> (kulcsfelhasználói képzés).<br><strong>UAT:</strong> <em>User Acceptance Testing</em> (felhasználói elfogadási teszt)."
+  },
+  {
+    id: "8.2s", section: 8, sectionTitle: "Összefoglaló: fogalompárok és rövidítések",
+    sourceRef: "8. fejezet / Fogalomtár",
+    question: "Mit jelent a V&V rövidítés?",
+    answer: "<strong>Verification and Validation</strong> — Verifikáció és validáció."
+  }
+];
+
+const STORAGE_KEY = "szir2_zh1_flashcards_v1";
+const THEME_KEY = "szir2_zh1_theme_v1";
+
+let state = {
+  section: "all",
+  status: "all",
+  search: "",
+  mode: "deck",
+  index: 0,
+  flipped: false,
+  order: CARDS.map((_, i) => i),
+  progress: loadProgress()
+};
+
+function loadProgress() {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+  } catch {
+    return {};
+  }
+}
+function saveProgress() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state.progress));
+  } catch {}
+}
+
+if (localStorage.getItem(THEME_KEY) === "dark") {
+  document.body.classList.add("dark");
+}
+
+function getFilteredIndices() {
+  const q = state.search.trim().toLowerCase();
+  return state.order.filter(idx => {
+    const c = CARDS[idx];
+    if (state.section !== "all" && c.section !== state.section) return false;
+    const st = state.progress[c.id] || "unseen";
+    if (state.status !== "all" && st !== state.status) return false;
+    if (q) {
+      const hay = (c.id + " " + c.sectionTitle + " " + c.question + " " + c.answer.replace(/<[^>]+>/g, " ")).toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+function renderPills() {
+  const chWrap = document.getElementById("chapterPills");
+  chWrap.innerHTML = "";
+  SECTIONS.forEach(s => {
+    const btn = document.createElement("button");
+    btn.className = "pill" + (state.section === s.id ? " active" : "");
+    btn.textContent = s.label;
+    btn.onclick = () => {
+      state.section = s.id;
+      state.index = 0;
+      state.flipped = false;
+      render();
+    };
+    chWrap.appendChild(btn);
+  });
+
+  document.querySelectorAll("#statusPills button").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.status === state.status);
+    btn.onclick = () => {
+      state.status = btn.dataset.status;
+      state.index = 0;
+      state.flipped = false;
+      render();
+    };
+  });
+}
+
+function updateProgressBar(filteredCount) {
+  const total = CARDS.length;
+  let ok = 0, warn = 0;
+  CARDS.forEach(c => {
+    if (state.progress[c.id] === "ok") ok++;
+    else if (state.progress[c.id] === "warn") warn++;
+  });
+  document.getElementById("progText").textContent = `${ok} / ${total} tudom (${warn} gyakorlandó)`;
+  document.getElementById("filterCount").textContent = `${filteredCount} kártya látható`;
+  document.getElementById("progOk").style.width = ((ok / total) * 100) + "%";
+  document.getElementById("progWarn").style.width = ((warn / total) * 100) + "%";
+}
+
+function statusBadgeHtml(id) {
+  const st = state.progress[id];
+  if (st === "ok") return `<span class="status-tag status-ok">Tudom</span>`;
+  if (st === "warn") return `<span class="status-tag status-warn">Még gyakorlom</span>`;
+  return "";
+}
+
+function render() {
+  renderPills();
+  const filtered = getFilteredIndices();
+  updateProgressBar(filtered.length);
+
+  const main = document.getElementById("mainArea");
+  const modeBtn = document.getElementById("modeBtn");
+  const themeBtn = document.getElementById("themeBtn");
+  const hint = document.getElementById("shortcutHint");
+
+  modeBtn.textContent = state.mode === "deck" ? "Lista mód" : "Kártya mód";
+  themeBtn.textContent = document.body.classList.contains("dark") ? "Világos mód" : "Sötét mód";
+  hint.style.display = state.mode === "deck" ? "block" : "none";
+
+  if (filtered.length === 0) {
+    main.innerHTML = `<div class="empty-state">Nincs a szűrőknek megfelelő kártya. Próbálj más fejezetet vagy keresőszót!</div>`;
+    return;
+  }
+
+  if (state.mode === "list") {
+    main.innerHTML = `<div class="list-wrap">${filtered.map(idx => {
+      const c = CARDS[idx];
+      return `
+        <details class="list-item">
+          <summary>
+            <span><span class="badge">${c.id}</span> ${c.question}</span>
+            <span>${statusBadgeHtml(c.id)}</span>
+          </summary>
+          <div class="list-ans">
+            ${c.answer}
+            <div style="margin-top:8px;display:flex;justify-content:space-between;align-items:center;font-size:0.8rem;color:var(--muted);">
+              <span>Forrás: ${c.sourceRef}</span>
+              <span style="display:flex;gap:6px;">
+                <button class="btn-warn" onclick="setCardStatus('${c.id}','warn')">Még gyakorlom</button>
+                <button class="btn-ok" onclick="setCardStatus('${c.id}','ok')">Tudom</button>
+              </span>
+            </div>
+          </div>
+        </details>
+      `;
+    }).join("")}</div>`;
+    return;
+  }
+
+  if (state.index >= filtered.length) state.index = 0;
+  if (state.index < 0) state.index = filtered.length - 1;
+  const c = CARDS[filtered[state.index]];
+
+  main.innerHTML = `
+    <div class="stage">
+      <div class="card-container ${state.flipped ? "flipped" : ""}" id="flashcard">
+        <div class="face front">
+          <div class="card-head">
+            <span><span class="badge">${c.id}</span> &nbsp; ${c.section}. ${c.sectionTitle}</span>
+            <span>${statusBadgeHtml(c.id)}</span>
+          </div>
+          <div class="question-body">${c.question}</div>
+          <div class="card-foot">
+            <span>Forrás: ${c.sourceRef}</span>
+            <span>Kattints a kártyára a válaszhoz &middot; ${state.index + 1} / ${filtered.length}</span>
+          </div>
+        </div>
+        <div class="face back">
+          <div class="card-head">
+            <span><span class="badge">${c.id}</span> &nbsp; Válasz</span>
+            <span>${statusBadgeHtml(c.id)}</span>
+          </div>
+          <div class="answer-body">${c.answer}</div>
+          <div class="card-foot">
+            <span>Forrás: ${c.sourceRef}</span>
+            <span>${state.index + 1} / ${filtered.length}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="deck-nav">
+      <div class="nav-group">
+        <button id="prevBtn">&larr; Előző</button>
+        <button id="flipBtn" class="primary">Fordítás</button>
+        <button id="nextBtn">Következő &rarr;</button>
+      </div>
+      <div class="nav-group">
+        <button id="warnBtn" class="btn-warn">1 &middot; Még gyakorlom</button>
+        <button id="okBtn" class="btn-ok">2 &middot; Tudom</button>
+      </div>
+    </div>
+  `;
+
+  document.getElementById("flashcard").onclick = () => {
+    state.flipped = !state.flipped;
+    document.getElementById("flashcard").classList.toggle("flipped", state.flipped);
+  };
+  document.getElementById("flipBtn").onclick = () => {
+    state.flipped = !state.flipped;
+    document.getElementById("flashcard").classList.toggle("flipped", state.flipped);
+  };
+  document.getElementById("prevBtn").onclick = () => stepCard(-1, filtered.length);
+  document.getElementById("nextBtn").onclick = () => stepCard(1, filtered.length);
+  document.getElementById("warnBtn").onclick = () => markAndNext(c.id, "warn", filtered.length);
+  document.getElementById("okBtn").onclick = () => markAndNext(c.id, "ok", filtered.length);
+}
+
+function stepCard(delta, len) {
+  state.index = (state.index + delta + len) % len;
+  state.flipped = false;
+  render();
+}
+
+function setCardStatus(id, st) {
+  state.progress[id] = st;
+  saveProgress();
+  render();
+}
+
+function markAndNext(id, st, len) {
+  state.progress[id] = st;
+  saveProgress();
+  stepCard(1, len);
+}
+
+function shuffleDeck() {
+  for (let i = state.order.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [state.order[i], state.order[j]] = [state.order[j], state.order[i]];
+  }
+  state.index = 0;
+  state.flipped = false;
+  render();
+}
+
+document.getElementById("searchInput").oninput = (e) => {
+  state.search = e.target.value;
+  state.index = 0;
+  state.flipped = false;
+  render();
+};
+
+document.getElementById("modeBtn").onclick = () => {
+  state.mode = state.mode === "deck" ? "list" : "deck";
+  render();
+};
+
+document.getElementById("shuffleBtn").onclick = shuffleDeck;
+
+document.getElementById("themeBtn").onclick = () => {
+  document.body.classList.toggle("dark");
+  localStorage.setItem(THEME_KEY, document.body.classList.contains("dark") ? "dark" : "light");
+  render();
+};
+
+document.getElementById("resetBtn").onclick = () => {
+  if (confirm("Biztosan törlöd az összes kártya haladását?")) {
+    state.progress = {};
+    saveProgress();
+    state.order = CARDS.map((_, i) => i);
+    state.index = 0;
+    state.flipped = false;
+    render();
+  }
+};
+
+document.addEventListener("keydown", (e) => {
+  if (document.activeElement.tagName === "INPUT") return;
+  const filtered = getFilteredIndices();
+  if (e.key === "r" || e.key === "R") {
+    document.getElementById("resetBtn").click();
+    return;
+  }
+  if (e.key === "s" || e.key === "S") {
+    shuffleDeck();
+    return;
+  }
+  if (state.mode !== "deck" || filtered.length === 0) return;
+  if (e.key === " " || e.key === "Enter") {
+    e.preventDefault();
+    state.flipped = !state.flipped;
+    const el = document.getElementById("flashcard");
+    if (el) el.classList.toggle("flipped", state.flipped);
+  } else if (e.key === "ArrowRight") {
+    stepCard(1, filtered.length);
+  } else if (e.key === "ArrowLeft") {
+    stepCard(-1, filtered.length);
+  } else if (e.key === "1") {
+    markAndNext(CARDS[filtered[state.index]].id, "warn", filtered.length);
+  } else if (e.key === "2") {
+    markAndNext(CARDS[filtered[state.index]].id, "ok", filtered.length);
+  }
+});
+
+render();
+</script>
+</body>
+</html>
